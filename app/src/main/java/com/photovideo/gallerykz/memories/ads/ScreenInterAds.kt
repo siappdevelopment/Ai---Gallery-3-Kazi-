@@ -140,6 +140,16 @@ object ScreenInterAds {
         }
     }
 
+    /** The native unit when this kind shows the full native; "" when it shows the interstitial (type "inter", bottom nav, or no native unit set). */
+    private fun fullNativeId(kind: Kind): String {
+        val inter = AdRemoteConfig.config.inter
+        return when (kind) {
+            Kind.CLICK -> if (inter.showFullNative) inter.clickNativeId else ""
+            Kind.BACK -> if (inter.backShowFullNative) inter.backNativeId else ""
+            Kind.BOTTOM -> ""
+        }
+    }
+
     private fun isPreload(kind: Kind): Boolean {
         val c = AdRemoteConfig.config
         return when (kind) {
@@ -158,6 +168,13 @@ object ScreenInterAds {
         }
         if (AdRemoteConfig.config.priorityQuiz) {
             QuizAds.showFull(activity, QuizKind.INTER) { done() }
+            return
+        }
+        // `inter_ads_show_type = Full_native`: every eligible click / Back shows the full-screen native instead of the interstitial.
+        val nativeId = fullNativeId(kind)
+        if (nativeId.isNotEmpty()) {
+            Log.d(FLOW, "${kind.name}: showing the full native (inter_ads_show_type)")
+            FullNativeAd.run(activity, nativeId, AdRemoteConfig.config.googleFailedQuiz) { done() }
             return
         }
         val cached = synchronized(cache) { cache.remove(kind) }
@@ -224,7 +241,7 @@ object ScreenInterAds {
 
     private fun warm(context: Context, kind: Kind, onlyIfConfigured: Boolean = false) {
         val c = AdRemoteConfig.config
-        if (c.priorityQuiz || !isPreload(kind) || unitId(kind).isEmpty()) return
+        if (c.priorityQuiz || !isPreload(kind) || unitId(kind).isEmpty() || fullNativeId(kind).isNotEmpty()) return
         val enabled = when (kind) {
             Kind.BACK -> c.inter.backShow && c.screens.values.any { it.onBackInter }
             Kind.CLICK -> c.inter.clickShow && c.screens.values.any { it.onClickInter }

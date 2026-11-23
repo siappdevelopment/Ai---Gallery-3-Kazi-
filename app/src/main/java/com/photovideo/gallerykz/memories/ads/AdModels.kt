@@ -95,6 +95,13 @@ class InterGlobal(
     val backId: String = "",
     val nativePreload: Boolean = false,
     val bannerPreload: Boolean = false,
+    /** `inter_ads_show_type`: true = "Full_native" (the full-screen native replaces the interstitial on click / Back); anything else = "inter". */
+    val showFullNative: Boolean = false,
+    /** `inter_ads_back_show_type`: the same choice for the Back interstitial. */
+    val backShowFullNative: Boolean = false,
+    /** The full-screen native units of the `inter_ads` block: `full_native_ads_id` (click) and `full_native_back_ads_id` (Back). */
+    val clickNativeId: String = "",
+    val backNativeId: String = "",
 )
 
 class SwipeCfg(
@@ -349,6 +356,10 @@ class AdConfig(
                     backId = inter.str("inter_back_ads_id").ifEmpty { inter.str("inter_ads_id") },
                     nativePreload = inter.str("native_ads_type").equals("preload", true),
                     bannerPreload = inter.str("banner_ads_type").equals("preload", true),
+                    showFullNative = inter.str("inter_ads_show_type").lowercase().replace(Regex("[\\s_-]"), "").let { it == "fullnative" || it == "native" },
+                    clickNativeId = inter.str("full_native_ads_id"),
+                    backShowFullNative = inter.str("inter_ads_back_show_type").lowercase().replace(Regex("[\\s_-]"), "").let { it == "fullnative" || it == "native" },
+                    backNativeId = inter.str("full_native_back_ads_id"),
                 ),
                 screens = screens,
                 splash = SplashAd(
