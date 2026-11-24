@@ -120,6 +120,10 @@ class MainAd(
     val bottomNavPreload: Boolean = false,
     val bottomNavId: String = "",
     val bottomNavEvery: Int = 0,
+    /** `bottom_nav_inter_ads_show_type`: true = "Full_native" (the full-screen native replaces the interstitial on a tab switch). */
+    val bottomNavFullNative: Boolean = false,
+    /** `bottom_nav_full_native_ads_id`: the full-native unit of the tab switch; empty = the interstitial is used. */
+    val bottomNavNativeId: String = "",
     val right: SwipeCfg = SwipeCfg(),
     val left: SwipeCfg = SwipeCfg(),
 )
@@ -384,6 +388,8 @@ class AdConfig(
                     bottomNavPreload = main.str("bottom_nav_inter_ads_type").equals("preload", true),
                     bottomNavId = main.str("bottom_nav_inter_ads_id"),
                     bottomNavEvery = main.int("bottom_nav_inter_click"),
+                    bottomNavFullNative = main.str("bottom_nav_inter_ads_show_type").lowercase().replace(Regex("[\\s_-]"), "").let { it == "fullnative" || it == "native" },
+                    bottomNavNativeId = main.str("bottom_nav_full_native_ads_id"),
                     right = swipe(main, root, "Right_Swipe"),
                     left = swipe(main, root, "Left_Swipe"),
                 ),

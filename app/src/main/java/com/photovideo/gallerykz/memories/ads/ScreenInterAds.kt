@@ -140,13 +140,13 @@ object ScreenInterAds {
         }
     }
 
-    /** The native unit when this kind shows the full native; "" when it shows the interstitial (type "inter", bottom nav, or no native unit set). */
+    /** The native unit when this kind shows the full native; "" when it shows the interstitial (type "inter" or no native unit set). */
     private fun fullNativeId(kind: Kind): String {
         val inter = AdRemoteConfig.config.inter
         return when (kind) {
             Kind.CLICK -> if (inter.showFullNative) inter.clickNativeId else ""
             Kind.BACK -> if (inter.backShowFullNative) inter.backNativeId else ""
-            Kind.BOTTOM -> ""
+            Kind.BOTTOM -> if (AdRemoteConfig.config.main.bottomNavFullNative) AdRemoteConfig.config.main.bottomNavNativeId else ""
         }
     }
 
