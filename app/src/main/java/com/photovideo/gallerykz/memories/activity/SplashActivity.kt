@@ -14,7 +14,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.photovideo.gallerykz.memories.helper.MediaPermissionHelper
 import androidx.activity.result.contract.ActivityResultContracts
-import com.photovideo.gallerykz.memories.callend.CallEndPermission
 import android.os.Handler
 import android.os.Looper
 import androidx.activity.enableEdgeToEdge
@@ -39,22 +38,14 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
         navigateWhenReady()
     }
 
-    // The splash waits for its delay and for the answers to the one-time phone and notification permission questions (asked one after the other).
+    // The splash waits for its delay and for the answer to the one-time notification permission question.
     private var delayDone = false
-    private var phoneAnswered = false
     private var notiAnswered = false
 
     // On the very first start the Remote Config (Show_Screen_Flow) may not be here yet: wait for it, but never longer than CONFIG_WAIT_MS.
     private var configReady = false
     private val configTimeout = Runnable {
         configReady = true
-        navigateWhenReady()
-    }
-
-    // The phone question is answered first; the notification question follows it (never two dialogs at once).
-    private val phoneLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        phoneAnswered = true
-        askNotificationAccess()
         navigateWhenReady()
     }
 
@@ -103,7 +94,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
                 if (!isFinishing && !isDestroyed) navigateWhenReady()
             }
         }
-        askPhoneAccess()
+        askNotificationAccess()
     }
 
     /**
@@ -122,26 +113,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     }
 
     /**
-     * The call summary needs phone access: asked here first, once per install. A denial (or no answer) never blocks the
-     * onboarding and is not asked again here; the gallery page asks again when the user swipes to it.
-     */
-    private fun askPhoneAccess() {
-        if (CallEndPermission.isGranted(this) || CallEndPermission.wasAskedAtSplash(this)) {
-            phoneAnswered = true
-            askNotificationAccess()
-            return
-        }
-        CallEndPermission.markAskedAtSplash(this)
-        try {
-            phoneLauncher.launch(CallEndPermission.PERMISSION)
-        } catch (e: Exception) {
-            phoneAnswered = true
-            askNotificationAccess()
-        }
-    }
-
-    /**
-     * The notification permission (Android 13+) is asked here, once per install, right after the phone question. A denial or no answer
+     * The notification permission (Android 13+) is asked here, once per install. A denial or no answer
      * never blocks the onboarding; the gallery page asks again when the user swipes to it. Safe to call twice: the asked flag is stored
      * before the dialog opens, so a recreated splash never opens a second dialog.
      */
@@ -160,7 +132,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     }
 
     private fun navigateWhenReady() {
-        if (delayDone && phoneAnswered && notiAnswered && configReady) navigateNext()
+        if (delayDone && notiAnswered && configReady) navigateNext()
     }
 
     override fun onStart() {

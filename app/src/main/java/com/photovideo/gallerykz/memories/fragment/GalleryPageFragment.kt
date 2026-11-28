@@ -23,7 +23,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
-import com.photovideo.gallerykz.memories.callend.CallEndPermission
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -118,10 +117,9 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     }
 
     // Resumed only while this page is the one on screen (a swipe to it, or coming back to it).
-    // The permission questions of this page: media, notifications, phone; one dialog at a time.
+    // The permission questions of this page: media and notifications; one dialog at a time.
     private val mediaLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { onPermissionAnswered() }
     private val notiLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onPermissionAnswered() }
-    private val phoneLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onPermissionAnswered() }
     private var requestingPermission = false
 
     /** Tells the launcher popups whether a permission dialog of this page is open right now (read live, so it can never stay set). */
@@ -152,7 +150,7 @@ class GalleryPageFragment : Fragment(), GalleryHost {
 
     /**
      * Asks, when the page is entered, for what is still missing: first the photo / video access, then notifications (Android 13+; the
-     * splash asked once already), then the call permission. One question at a time and each at most once per app start: the next one
+     * splash asked once already). One question at a time and each at most once per app start: the next one
      * follows when the dialog is answered (the result arrives before this page resumes, and the resume asks the next one), so no dialog
      * stacks on another and nothing loops when the system no longer shows a dialog (repeated denial: the answer comes back at once).
      * The gallery tabs read the access again when the page resumes, so the media loads as soon as it was granted.
@@ -160,7 +158,7 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     private fun askPermissions() {
         val context = context ?: return
         if (requestingPermission) return
-        // A launcher popup (Home role dialog, overlay flow) is on screen: one system dialog at a time, so the questions wait for its end
+        // A launcher popup (the Home role dialog) is on screen: one system dialog at a time, so the questions wait for its end
         // (the popup end listener below asks again).
         if (DialogGate.popupOpen()) return
         when {
@@ -173,10 +171,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
                 askedNotiThisStart = true
                 ask { notiLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
             }
-            !askedThisStart && !CallEndPermission.isGranted(context) -> {
-                askedThisStart = true
-                ask { phoneLauncher.launch(CallEndPermission.PERMISSION) }
-            }
             // Nothing left to ask: the permission flow is over and the ads of the Remote Config come back.
             else -> {
                 DialogGate.mediaAskedThisStart = true
@@ -186,8 +180,7 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     }
 
     /**
-     * No ad is requested, refreshed or shown while a permission dialog of this page is open (the same silence the Home app and overlay
-     * popups get): the ads are held from the moment the first question starts until the last one is answered.
+     * No ad is requested, refreshed or shown while a permission dialog of this page is open (the same silence the Home app popup gets): the ads are held from the moment the first question starts until the last one is answered.
      */
     private var holdingAds = false
 
@@ -353,10 +346,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     private fun tagFor(tab: Int) = "home_tab_$tab"
 
     private companion object {
-        /** The call permission is asked on the gallery page once per app start (the system also stops showing it after repeated denials). */
-        @Volatile
-        var askedThisStart = false
-
         /** The media and notification questions of the gallery page: also once per app start. */
         @Volatile
         var askedMediaThisStart = false

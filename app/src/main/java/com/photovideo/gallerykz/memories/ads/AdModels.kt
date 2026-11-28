@@ -60,19 +60,6 @@ enum class SeqType { G_INTER, G_APPOPEN, G_NATIVE, Q_INTER, Q_APPOPEN, Q_NATIVE,
 
 class SeqStep(val type: SeqType, val count: Int)
 
-/** The back / Done ad of the Call End screen. */
-class BackAdCfg(
-    val show: Boolean = false,
-    val steps: List<SeqStep> = emptyList(),
-    val interId: String = "",
-    val fullNativeId: String = "",
-    val afterDays: Int = 0,
-    val perDay: Int = 0,
-    val showCountries: List<String> = emptyList(),
-    val excludeCountries: List<String> = emptyList(),
-    val useIpCountry: Boolean = false,
-)
-
 class InterGlobal(
     val clickShow: Boolean = false,
     val clickEvery: Int = 0,
@@ -149,17 +136,6 @@ class LauncherAd(
     val unlockExclude: List<String> = emptyList(),
 )
 
-class ClEndAd(
-    val adShow: Boolean = false,
-    val native: Boolean = false,
-    val bannerId: String = "",
-    val nativeId: String = "",
-    val back: BackAdCfg = BackAdCfg(),
-    val notificationInstallDays: Int = 0,
-    val notificationBackShow: Boolean = false,
-    val notificationCloseButton: Boolean = false,
-)
-
 class QuizData(
     val appIcons: List<String> = emptyList(),
     val nativeMedia: List<String> = emptyList(),
@@ -223,7 +199,6 @@ class AdConfig(
     val appOpenShow: Boolean = false,
     val appOpenDialog: Boolean = false,
     val appOpenPerDay: Int = 0,
-    val clEndScreenShow: Boolean = true,
     /** `Privacy_Policy` of the Remote Config: the page the privacy policy link opens. */
     val privacyPolicyUrl: String = "",
     /** `Show_Screen_Flow`: the onboarding screens after the splash, in order (empty = the default order). */
@@ -238,9 +213,6 @@ class AdConfig(
     /** `Default_App_Popup_Show` / `Default_App_Popup_Count` (per day, 0 = no limit): the "make this the Home app" popup on the right swipe. */
     val defaultPopupShow: Boolean = false,
     val defaultPopupPerDay: Int = 0,
-    /** `Phone_Overlay_Popup_Show` / `Phone_Overlay_Popup_Count` (per day, 0 = no limit): the "display over other apps" popup on the right swipe. */
-    val overlayPopupShow: Boolean = false,
-    val overlayPopupPerDay: Int = 0,
     /**
      * `Force_Set_As_Default` (missing = false): true = "Set as Default" opens the Home app settings first and the onboarding goes on only
      * once this app really is the Home app; and after the onboarding every fresh launch shows the Default screen again while it is not.
@@ -252,7 +224,6 @@ class AdConfig(
     val introCount: Int = 0,
     val main: MainAd = MainAd(),
     val launcher: LauncherAd = LauncherAd(),
-    val clEnd: ClEndAd = ClEndAd(),
     val quiz: QuizData = QuizData(),
     val proxy: ProxyData = ProxyData(),
     val reminder: ReminderCfg = ReminderCfg(),
@@ -272,7 +243,6 @@ class AdConfig(
             val proxyBlock = screen.optJSONObject("AppProxyStructure") ?: root.optJSONObject("AppProxyStructure") ?: JSONObject()
             val main = screen.optJSONObject("MainScreen") ?: JSONObject()
             val launcherBlock = screen.optJSONObject("LauncherAppScreen") ?: JSONObject()
-            val clEnd = screen.optJSONObject("ClEndScreen") ?: JSONObject()
             val splash = screen.optJSONObject("SplashScreen") ?: JSONObject()
             val defaultApp = screen.optJSONObject("DefaultAppScreen") ?: JSONObject()
             val language = screen.optJSONObject("LanguageScreen") ?: JSONObject()
@@ -326,7 +296,6 @@ class AdConfig(
                 appOpenShow = root.bool("App_Open_Ad_Show"),
                 appOpenDialog = root.bool("App_Open_Dialog_Show"),
                 appOpenPerDay = root.int("App_Open_Show_Per_Day"),
-                clEndScreenShow = root.bool("Cl_End_Screen_Show", true),
                 privacyPolicyUrl = root.str("Privacy_Policy").trim(),
                 screenFlow = root.list("Show_Screen_Flow"),
                 showCountries = root.list("Ads_Show_countryList"),
@@ -359,8 +328,6 @@ class AdConfig(
                     defaultApp.str("After_default_Ad_Type").equals("appopen", true),
                 defaultPopupShow = root.bool("Default_App_Popup_Show"),
                 defaultPopupPerDay = root.int("Default_App_Popup_Count"),
-                overlayPopupShow = root.bool("Phone_Overlay_Popup_Show"),
-                overlayPopupPerDay = root.int("Phone_Overlay_Popup_Count"),
                 forceSetAsDefault = root.bool("Force_Set_As_Default"),
                 languageInterShow = language.bool("Language_Interstitial_Ad_Show"),
                 introInterShow = intro.bool("Intro_Interstitial_Ad_Show"),
@@ -409,26 +376,6 @@ class AdConfig(
                     unlockFailedQuiz = launcherBlock.bool("Unlock_App_Open_Failed_Show_Quiz") || failedQuizRoot,
                     unlockCountries = launcherBlock.list("Unlock_Ad_Show_Country"),
                     unlockExclude = launcherBlock.list("Unlock_Ad_Show_Exclude_Location"),
-                ),
-                clEnd = ClEndAd(
-                    adShow = clEnd.bool("ClEnd_Ad_Show"),
-                    native = !clEnd.str("ClEnd_Ad_Type", "banner").equals("banner", true),
-                    bannerId = clEnd.str("ClEnd_Banner_Id"),
-                    nativeId = clEnd.str("ClEnd_Native_Id"),
-                    back = BackAdCfg(
-                        show = clEnd.bool("ClEnd_Back_Ad_Show"),
-                        steps = parseSteps(clEnd.opt("ClEnd_Back_Ad_Sequence")),
-                        interId = clEnd.str("ClEnd_Back_Ad_Interstitial_Id").ifEmpty { inter.str("inter_ads_id") },
-                        fullNativeId = clEnd.str("ClEnd_Back_Ad_Native_Id"),
-                        afterDays = clEnd.int("ClEnd_Back_Ad_Show_After_Day"),
-                        perDay = clEnd.int("ClEnd_Back_Ad_Show_Per_Day"),
-                        showCountries = clEnd.list("ClEnd_Back_Ad_Show_Country"),
-                        excludeCountries = clEnd.list("ClEnd_Back_Ad_Exclude_Country"),
-                        useIpCountry = clEnd.bool("ClEnd_Back_Ad_Country_IP"),
-                    ),
-                    notificationInstallDays = clEnd.int("Notification_Install_Days"),
-                    notificationBackShow = clEnd.bool("Notification_Back_Ad_Show"),
-                    notificationCloseButton = clEnd.bool("Notification_Close_Button_Show"),
                 ),
                 quiz = QuizData(
                     appIcons = quizBlock.list("Quiz_App_Icon"),

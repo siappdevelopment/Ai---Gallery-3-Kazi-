@@ -19,11 +19,6 @@
         <item name="android:windowNoTitle">true</item>
     </style>
 
-    <!-- Same floating card, no dim: the toggle of the system screen must stay fully visible. -->
-    <style name="Theme.ThirdGallery.OverlayGuide" parent="Theme.ThirdGallery.DefaultHomeGuide">
-        <item name="android:backgroundDimEnabled">false</item>
-    </style>
-
     <!-- A see-through screen that only hosts a full-screen ad. -->
     <style name="Theme.ThirdGallery.AdHost" parent="Theme.ThirdGallery">
         <item name="android:windowIsTranslucent">true</item>

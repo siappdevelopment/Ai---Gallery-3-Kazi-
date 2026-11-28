@@ -71,7 +71,7 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
 
     private val defaultHome = DefaultHomeRequest(this) { onRoleResult() }
 
-    /** The Remote Config popups of the right swipe (Home app role, display over other apps). */
+    /** The Remote Config popup of the right swipe (Home app role). */
     private val popups = LauncherPopups(this, defaultHome) {
         binding?.vpLauncher?.let { it.currentItem == PAGE_GALLERY && it.scrollState == ViewPager2.SCROLL_STATE_IDLE } == true
     }
@@ -155,7 +155,7 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
                     val page = pager.currentItem
                     settledPage = page
                     if (pendingFromHome == page && page != PAGE_HOME) {
-                        // Right swipe: a due popup (Home app, overlay) comes first and the swipe ad yields to it.
+                        // Right swipe: a due popup (Home app) comes first and the swipe ad yields to it.
                         val popupShown = page == PAGE_GALLERY && popups.onExplicitEntry()
                         // The first entry to the gallery opens the media permission dialog: no ad over it (same as for the popups).
                         val permissionFlow = page == PAGE_GALLERY &&
@@ -205,7 +205,6 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
         binding?.appsDrawer?.appLaunchInProgress = false
         LauncherAds.onLauncherResumed(this)
         com.photovideo.gallerykz.memories.ads.UnlockAds.onHomeResumed(this)
-        popups.onResume()
         updateWindowBackground()
         binding?.appsDrawer?.refreshDefaultPromo()
         if (binding != null) {

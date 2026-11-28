@@ -4,9 +4,9 @@ import android.content.Context
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * One system dialog at a time on the launcher's gallery entry. Two owners can want one there: the launcher popups (the Home role dialog
- * and the display-over-other-apps flow, `LauncherPopups`) and the permission questions of the gallery page (`GalleryPageFragment`:
- * photos and videos first, then notifications, then phone). The media access has priority:
+ * One system dialog at a time on the launcher's gallery entry. Two owners can want one there: the launcher popup (the Home role dialog,
+ * `LauncherPopups`) and the permission questions of the gallery page (`GalleryPageFragment`:
+ * photos and videos first, then notifications). The media access has priority:
  *  - while a permission dialog is open, or the media question has still to be asked in this app start, no popup starts;
  *  - when a popup is already on screen, the permission questions wait for its end ([addPopupEndListener]) and then go on.
  * The state is read live from its owners (probes), never kept as a copy that could stay set by mistake. Main thread only.

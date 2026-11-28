@@ -216,7 +216,7 @@ object AppOpenAds {
     private val SKIPPED = setOf(
         "LauncherHomeActivity", "SplashActivity", "LanguageActivity", "DefaultAppActivity", "Intro1Activity", "Intro2Activity",
         "Intro3Activity", "Intro4Activity",
-        "CallEndActivity", "PrivacyPolicyActivity", "AdHostActivity", "DefaultHomeGuideActivity", "OverlayPermissionGuideActivity", "VideoPlayerActivity",
+        "PrivacyPolicyActivity", "AdHostActivity", "DefaultHomeGuideActivity", "VideoPlayerActivity",
     )
 }
 
@@ -280,7 +280,7 @@ object LauncherAds {
 /**
  * The App Open ad after the phone is unlocked (`Unlock_App_Open_*`), shown ON the launcher Home screen (skill `unlock_ad_logic`).
  *
- * It runs only while this app is the Home app. Nothing is started from the background (no overlay permission, no host screen):
+ * It runs only while this app is the Home app. Nothing is started from the background (no host screen):
  * after an unlock the system brings the launcher Home to the front and the ad is shown on it. The phone locking (`SCREEN_OFF`) arms
  * it and, when the gates pass, loads the next Google step ahead (`Unlock_App_Open_Ads_type = preload`). The unlock (`USER_PRESENT`,
  * the keyguard disappearing, or Home resuming with the keyguard gone) shows it as soon as Home is in front, within a 6 s window.

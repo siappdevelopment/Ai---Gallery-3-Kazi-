@@ -18,11 +18,6 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
-    <!-- Call summary screen: knows when a call ends, may open over other apps, may show on the lock screen -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-
     <!-- Lets the app read the GPS position saved inside the user's own photos (Places); it is not the phone's live location. -->
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
 
@@ -204,13 +199,6 @@
                 <action android:name="com.photovideo.gallerykz.memories.action.MEMORY_REMINDER" />
             </intent-filter>
         </receiver>
-        <receiver
-            android:name=".callend.PhoneCallStateReceiver"
-            android:exported="true">
-            <intent-filter android:priority="998">
-                <action android:name="android.intent.action.PHONE_STATE" />
-            </intent-filter>
-        </receiver>
 
         <!-- Tutorial card over the system Default home app screen; never a Recents entry of its own. -->
         <activity
@@ -220,14 +208,6 @@
             android:exported="false"
             android:noHistory="true"
             android:theme="@style/Theme.ThirdGallery.DefaultHomeGuide" />
-        <!-- Tutorial card over the system "Display over other apps" screen; never a Recents entry of its own. -->
-        <activity
-            android:name=".activity.OverlayPermissionGuideActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:noHistory="true"
-            android:theme="@style/Theme.ThirdGallery.OverlayGuide" />
         <!-- AdMob app id: this is Google's TEST id; replace it with your own before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -237,13 +217,6 @@
             android:name=".activity.DefaultAppActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".callend.CallEndActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:taskAffinity="" />
         <activity
             android:name=".activity.VideoPlayerActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"

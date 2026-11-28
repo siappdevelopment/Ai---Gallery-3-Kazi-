@@ -124,7 +124,7 @@ class DefaultAppActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleAc
 
     /**
      * The system Home settings open once this screen is really on screen (first resume, after its first frame), not from onCreate. The guide
-     * card is started a moment after the settings; with no overlay permission it is a normal activity start from the background, which the
+     * card is started a moment after the settings; it is a normal activity start from the background, which the
      * system only allows shortly after this app had a visible window. Started from onCreate (a first launch) there was none yet, so the
      * guide start was refused and the tutorial was missing; from a button tap the screen had been visible, so it worked.
      */

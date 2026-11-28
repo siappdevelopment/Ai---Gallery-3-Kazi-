@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Default Home App guide, shown over the system Default home app settings: the app icon, its name, a hint
      and the tap hand on a selected radio. Only the opaque white card: the dim behind it is drawn by the window
-     (a separate dim window for the overlay, the theme dim for the activity), so nothing shows through the card. -->
+     (the theme dim of the activity), so nothing shows through the card. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
