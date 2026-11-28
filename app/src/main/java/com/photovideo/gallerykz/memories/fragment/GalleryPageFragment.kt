@@ -3,20 +3,17 @@ package com.photovideo.gallerykz.memories.fragment
 import com.photovideo.gallerykz.memories.ads.SlotSpec
 
 import com.photovideo.gallerykz.memories.ads.ScreenInterAds
-import com.photovideo.gallerykz.memories.ads.SwipeAds
 import com.photovideo.gallerykz.memories.ads.AdGate
 
 import com.photovideo.gallerykz.memories.ads.AdSlot
 
 import com.photovideo.gallerykz.memories.ads.AdScreen
 
-import com.photovideo.gallerykz.memories.ads.AdHooks
 import com.photovideo.gallerykz.memories.ads.AdRemoteConfig
 
 import android.Manifest
 import android.graphics.Typeface
 import com.photovideo.gallerykz.memories.helper.MediaPermissionHelper
-import com.photovideo.gallerykz.memories.helper.DialogGate
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -47,7 +44,7 @@ interface GalleryHost {
 }
 
 /**
- * The gallery: top bar and the For you / Gallery / Albums tabs (it opens on the middle one, Gallery). It is the left page of the launcher and also what the
+ * The gallery: top bar and the For you / Gallery / Albums tabs (it opens on the middle one, Gallery). It is what the
  * stand-alone gallery screen shows.
  */
 class GalleryPageFragment : Fragment(), GalleryHost {
@@ -65,8 +62,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        DialogGate.permissionProbe = permissionProbe
-        DialogGate.addPopupEndListener(popupEndListener)
         val b = binding ?: return
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -76,10 +71,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
             applyBottomInsets()
             insets
         }
-
-        // System Back: back to Home is the way back of the right swipe, so it runs the right-swipe ad (Right_Swipe_* of the Remote Config:
-        // its counter, sequence and rules) first; then the Back goes on.
-        AdHooks.fragmentBack(requireActivity(), viewLifecycleOwner, { activity, next -> SwipeAds.onReturn(activity, right = true, next) })
 
         // A tab switch counts for the bottom-navigation interstitial (every Nth switch); then the tab changes.
         b.tabForYou.setOnClickListener { switchTab(TAB_FOR_YOU) }
@@ -122,9 +113,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     private val notiLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onPermissionAnswered() }
     private var requestingPermission = false
 
-    /** Tells the launcher popups whether a permission dialog of this page is open right now (read live, so it can never stay set). */
-    private val permissionProbe: () -> Boolean = { requestingPermission }
-
     override fun onResume() {
         super.onResume()
         askPermissions()
@@ -158,9 +146,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     private fun askPermissions() {
         val context = context ?: return
         if (requestingPermission) return
-        // A launcher popup (the Home role dialog) is on screen: one system dialog at a time, so the questions wait for its end
-        // (the popup end listener below asks again).
-        if (DialogGate.popupOpen()) return
         when {
             !askedMediaThisStart && !MediaPermissionHelper.hasAccess(context) -> {
                 askedMediaThisStart = true
@@ -173,14 +158,13 @@ class GalleryPageFragment : Fragment(), GalleryHost {
             }
             // Nothing left to ask: the permission flow is over and the ads of the Remote Config come back.
             else -> {
-                DialogGate.mediaAskedThisStart = true
                 releaseAds()
             }
         }
     }
 
     /**
-     * No ad is requested, refreshed or shown while a permission dialog of this page is open (the same silence the Home app popup gets): the ads are held from the moment the first question starts until the last one is answered.
+     * No ad is requested, refreshed or shown while a permission dialog of this page is open (the same silence the other dialogs get): the ads are held from the moment the first question starts until the last one is answered.
      */
     private var holdingAds = false
 
@@ -208,11 +192,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
         }
     }
 
-    /** A launcher popup ended: the questions that waited for it go on (once this page is in front). */
-    private val popupEndListener: () -> Unit = {
-        view?.post { if (isResumed) askPermissions() }
-    }
-
     private fun onPermissionAnswered() {
         requestingPermission = false
         // Usually not resumed yet (the result comes first): the resume asks the next one. Resumed already = no dialog was shown.
@@ -233,8 +212,6 @@ class GalleryPageFragment : Fragment(), GalleryHost {
     override fun onDestroyView() {
         // The page is going away (also with a dialog open): the hold must not outlive it.
         releaseAds()
-        if (DialogGate.permissionProbe === permissionProbe) DialogGate.permissionProbe = null
-        DialogGate.removePopupEndListener(popupEndListener)
         mainStarted = false
         mainSlot = null
         binding = null

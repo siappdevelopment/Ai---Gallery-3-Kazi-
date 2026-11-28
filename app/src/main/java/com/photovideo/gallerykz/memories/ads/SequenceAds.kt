@@ -6,64 +6,21 @@ import com.google.android.gms.ads.appopen.AppOpenAd
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Handler
 import android.os.Looper
-import android.view.Gravity
-import android.view.ViewGroup
-import android.view.Window
-import android.widget.FrameLayout
-import android.widget.ImageButton
-import com.google.android.gms.ads.nativead.NativeAd
-import com.photovideo.gallerykz.memories.R
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** The units a sequence step may need. */
 class AdIds(val interId: String = "", val nativeId: String = "", val appOpenId: String = "")
 
 /**
- * Full-screen ads chosen from a configured sequence (swipes, app taps and returns, the lock screen, Recent / event / call
- * end back ads): `[type, count]` steps are used in turn, the position is kept on the phone, and a new sequence starts over.
- * Types: Google inter / app open / full-screen native, and Quiz inter / app open / native / browser. Sequences ignore the
- * priority flag; a Google failure falls back to the Quiz version when the caller says so. [run] calls `done` exactly once.
+ * Runs one full-screen ad step (the onboarding ads): Google inter / app open / full-screen native, and Quiz inter / app open / native /
+ * browser. A Google failure falls back to the Quiz version when the caller says so. [run] calls `done` exactly once.
  */
 object SequenceAds {
 
     private const val TIMEOUT_MS = 10_000L
     private val main = Handler(Looper.getMainLooper())
-
-    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences("ad_sequence", Context.MODE_PRIVATE)
-
-    private fun usable(type: SeqType, ids: AdIds): Boolean = when (type) {
-        SeqType.G_INTER -> ids.interId.isNotEmpty()
-        SeqType.G_APPOPEN -> ids.appOpenId.isNotEmpty()
-        SeqType.G_NATIVE -> ids.nativeId.isNotEmpty()
-        else -> QuizAds.available() || type == SeqType.Q_BROWSER
-    }
-
-    /** The next type of the sequence (steps without a unit id are skipped); null when nothing can be shown. */
-    @Synchronized
-    fun next(context: Context, cursorKey: String, steps: List<SeqStep>, ids: AdIds, advance: Boolean = true): SeqType? {
-        val flat = steps.flatMap { s -> List(s.count) { s.type } }
-        if (flat.isEmpty()) return null
-        val p = prefs(context)
-        val signature = flat.joinToString(",") { it.name }
-        var index = if (p.getString("${cursorKey}_sig", "") == signature) p.getInt("${cursorKey}_idx", 0) else 0
-        var found: SeqType? = null
-        var used = 0
-        for (i in flat.indices) {
-            val candidate = flat[(index + i) % flat.size]
-            used = i + 1
-            if (usable(candidate, ids)) {
-                found = candidate
-                break
-            }
-        }
-        if (advance) p.edit().putString("${cursorKey}_sig", signature).putInt("${cursorKey}_idx", (index + used) % flat.size).apply()
-        return found
-    }
 
     /** Runs one step; `done(true)` when an ad (or the Quiz browser) was shown. */
     fun run(activity: Activity, type: SeqType, ids: AdIds, failedQuiz: Boolean, done: (Boolean) -> Unit) {

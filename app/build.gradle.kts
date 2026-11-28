@@ -88,10 +88,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.androidx.fragment.ktx)
-    // The launcher pager (gallery | home).
-    implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("com.intuit.sdp:sdp-android:1.1.1")
-    implementation("com.airbnb.android:lottie:6.6.7")
 
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.google.firebase:firebase-analytics")
@@ -99,5 +96,4 @@ dependencies {
     implementation("com.google.firebase:firebase-config")
     implementation("com.google.android.gms:play-services-ads:23.6.0")
     implementation("com.android.installreferrer:installreferrer:2.2")
-    implementation("androidx.work:work-runtime-ktx:2.9.1")
 }

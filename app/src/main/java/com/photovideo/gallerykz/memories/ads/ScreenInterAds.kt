@@ -9,23 +9,16 @@ import android.util.Log
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** The in-memory counters of the interstitials and swipes; a new config resets them and warms the preload caches. */
+/** The in-memory counters of the interstitials; a new config warms the preload caches (the counters keep counting). */
 object AdCounters {
     @Volatile var click = 0
     @Volatile var back = 0
     @Volatile var bottomNav = 0
-    @Volatile var rightSwipe = 0
-    @Volatile var leftSwipe = 0
-    @Volatile var appTap = 0
 
     fun onConfigApplied(context: Context) {
         // The click / Back / bottom-nav counters keep counting through a new config (they live for the process); only their ads are renewed.
-        rightSwipe = 0
-        leftSwipe = 0
-        appTap = 0
         ScreenInterAds.clearCaches()
         ScreenInterAds.preparePreload(context)
-        SwipeAds.preparePreload(context)
         AppOpenAds.prepare(context)
         IpLocation.refresh(context)
     }

@@ -24,10 +24,6 @@ import com.photovideo.gallerykz.memories.R
 import com.photovideo.gallerykz.memories.databinding.ActivitySplashBinding
 import com.photovideo.gallerykz.memories.helper.OnboardingPrefs
 import com.photovideo.gallerykz.memories.helper.OnboardingRouter
-import com.photovideo.gallerykz.memories.launcher.LauncherHomeActivity
-import com.photovideo.gallerykz.memories.launcher.DefaultHomeRequest
-import com.photovideo.gallerykz.memories.launcher.LauncherNav
-import com.photovideo.gallerykz.memories.notification.DefaultLauncherReminder
 
 class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivity() {
 
@@ -57,7 +53,6 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_ThirdGallery)
         super.onCreate(savedInstanceState)
-        if (restartInFreshTask()) return
         enableEdgeToEdge()
 
         val b = ActivitySplashBinding.inflate(layoutInflater)
@@ -76,7 +71,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
         val splashSpec = { SlotSpec.of(AdRemoteConfig.config.screen(AdScreen.SPLASH), "slot_${AdScreen.SPLASH.name}") }
         AdHooks.attachBottom(this, splashSpec(), liveSpec = splashSpec)
         if (savedInstanceState == null) {
-            // Every launch fetches and activates the Remote Config again (also in a process that lived on as the Home app, which has no
+            // Every launch fetches and activates the Remote Config again (also in a process that is still alive, which has no
             // cold start), and the flow waits for that answer so the screens and ads use the latest values; never longer than
             // CONFIG_WAIT_MS, then the last activated config is used (offline, slow network, failed fetch).
             handler.postDelayed(configTimeout, CONFIG_WAIT_MS)
@@ -98,23 +93,8 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     }
 
     /**
-     * The splash is singleTask, so a tap on the icon always shows it, also when the app already has a task. When that task is an old one
-     * (not the splash at its root, for instance the launcher home left over from the time this app was the Home app) it can be a Home type
-     * task, which the system does not list in Recents. Then (this app is no longer the Home app) the old task is removed and the splash is
-     * started again in a new, normal task. Returns true when this instance is going away.
-     */
-    private fun restartInFreshTask(): Boolean {
-        if (isTaskRoot || intent.getBooleanExtra(EXTRA_FRESH, false) || LauncherNav.isHomeAppOrRoleHolder(this)) return false
-        val again = Intent(this, SplashActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_FRESH, true)
-            .putExtra(DefaultLauncherReminder.EXTRA_FROM_REMINDER, intent.getBooleanExtra(DefaultLauncherReminder.EXTRA_FROM_REMINDER, false))
-        finishAndRemoveTask()
-        startActivity(again)
-        return true
-    }
-
-    /**
      * The notification permission (Android 13+) is asked here, once per install. A denial or no answer
-     * never blocks the onboarding; the gallery page asks again when the user swipes to it. Safe to call twice: the asked flag is stored
+     * never blocks the onboarding; the gallery page asks again when it opens. Safe to call twice: the asked flag is stored
      * before the dialog opens, so a recreated splash never opens a second dialog.
      */
     private fun askNotificationAccess() {
@@ -184,28 +164,6 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
 
     private var navigating = false
 
-    /**
-     * The onboarding screen to resume. Force_Set_As_Default: when the onboarding is already done and this app is no longer the
-     * Home app, the Default screen asks again on every fresh launch (it leaves the stored step alone and ends at the launcher).
-     */
-    private fun nextScreen(): Intent {
-        val target = OnboardingRouter.intent(this)
-        // The "Make Gallery your home screen" notification was tapped: once the onboarding is done and Gallery is not the Home app, the
-        // Default screen opens in reminder mode (system Home settings first, then the launcher). Otherwise the normal flow goes on.
-        if (intent.getBooleanExtra(DefaultLauncherReminder.EXTRA_FROM_REMINDER, false)) {
-            DefaultLauncherReminder.dismiss(this)
-            if (OnboardingPrefs.getStep(this) == OnboardingPrefs.STEP_DONE && !LauncherNav.isHomeAppOrRoleHolder(this)) {
-                return Intent(this, DefaultAppActivity::class.java).putExtra(DefaultLauncherReminder.EXTRA_FROM_REMINDER, true)
-            }
-        }
-        if (OnboardingPrefs.getStep(this) == OnboardingPrefs.STEP_DONE && AdRemoteConfig.config.forceSetAsDefault &&
-            !LauncherNav.isHomeAppOrRoleHolder(this)
-        ) {
-            return Intent(this, DefaultAppActivity::class.java).putExtra(DefaultAppActivity.EXTRA_FORCED_REASK, true)
-        }
-        return target
-    }
-
     private fun navigateNext() {
         if (isFinishing || isDestroyed || navigating) return
         navigating = true
@@ -233,42 +191,13 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
             decor.postOnAnimation {
                 if (nextStarted || isFinishing || isDestroyed) return@postOnAnimation
                 nextStarted = true
-                removeOldAppTasks()
-                val next = nextScreen()
-                if (opensSystemHomeFirst(next)) {
-                    // The system Home settings open straight from the splash (which is on screen), so the Default app screen is never
-                    // shown before them and the tutorial card can start while this app still has a visible window. The Default app screen
-                    // follows when the settings are closed (it then skips its own first opening of them).
-                    next.putExtra(DefaultAppActivity.EXTRA_SYSTEM_SHOWN, true)
-                    pendingAfterSystem = next
-                    if (systemHome.requestSettings()) return@postOnAnimation
-                    pendingAfterSystem = null
-                    next.removeExtra(DefaultAppActivity.EXTRA_SYSTEM_SHOWN)
-                }
+                val next = OnboardingRouter.intent(this)
                 startActivity(next)
                 suppressTransition()
                 finish()
                 suppressTransition()
             }
         }
-    }
-
-    /** The first opening of the Default app screen (not a forced re-ask): Android's Home settings come first. */
-    private fun opensSystemHomeFirst(next: Intent): Boolean =
-        next.component?.className == DefaultAppActivity::class.java.name && !next.getBooleanExtra(DefaultAppActivity.EXTRA_FORCED_REASK, false)
-
-    private val systemHome = DefaultHomeRequest(this) { onSystemHomeClosed() }
-    private var pendingAfterSystem: Intent? = null
-
-    /** The Home settings opened from the splash are closed again: on to the Default app screen. */
-    private fun onSystemHomeClosed() {
-        val next = pendingAfterSystem ?: return
-        pendingAfterSystem = null
-        if (isFinishing || isDestroyed) return
-        startActivity(next)
-        suppressTransition()
-        finish()
-        suppressTransition()
     }
 
     @Suppress("DEPRECATION")
@@ -292,28 +221,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
         openNextScreenWhenVisible()
     }
 
-    /**
-     * When this app is no longer the Home app, an old task of it (the launcher home from the time it was the Home app) can still be
-     * alive. That task is a Home type task, which Recents does not list, and the singleTask launcher home would be brought back from it
-     * instead of being created in this splash's normal task. So the other tasks of the app are removed before the next screen starts.
-     */
-    private fun removeOldAppTasks() {
-        if (LauncherNav.isHomeAppOrRoleHolder(this)) return
-        // The launcher home of an old Home type task is not in the list below: it is ended through its own activity.
-        com.photovideo.gallerykz.memories.launcher.LauncherHomeTasks.finishOtherHomes(this)
-        try {
-            val manager = getSystemService(android.app.ActivityManager::class.java) ?: return
-            @Suppress("DEPRECATION")
-            manager.appTasks.forEach { task ->
-                if (task.taskInfo?.id != taskId) task.finishAndRemoveTask()
-            }
-        } catch (e: Exception) {
-            // The old task simply stays.
-        }
-    }
-
     private companion object {
-        const val EXTRA_FRESH = "splash_fresh_task"
         const val SPLASH_DELAY_MS = 2000L
         const val CONFIG_WAIT_MS = 5000L
     }

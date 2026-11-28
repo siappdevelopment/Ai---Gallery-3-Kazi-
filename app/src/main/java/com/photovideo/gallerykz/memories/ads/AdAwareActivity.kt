@@ -37,7 +37,6 @@ open class AdAwareActivity : com.photovideo.gallerykz.memories.helper.BaseLocale
     private fun opensCountedScreen(intent: Intent): Boolean {
         // Implicit intents (other apps, choosers, system settings) never count.
         val name = intent.component?.className ?: return false
-        if (name.endsWith(".LauncherHomeActivity")) return false
         return try {
             AdAwareActivity::class.java.isAssignableFrom(Class.forName(name))
         } catch (e: ClassNotFoundException) {

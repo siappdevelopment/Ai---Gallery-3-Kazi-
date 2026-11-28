@@ -3,7 +3,7 @@ package com.photovideo.gallerykz.memories.database
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** A month recap card. [photo1]..[photo3] are gallery photo indexes (see HomePhotos). */
+/** A month recap card. [photo1]..[photo3] are gallery photo indexes. */
 @Entity(tableName = "highlights")
 data class HighlightEntity(
     @PrimaryKey val id: Int,

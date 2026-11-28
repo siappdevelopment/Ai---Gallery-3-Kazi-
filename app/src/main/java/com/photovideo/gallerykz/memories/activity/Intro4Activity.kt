@@ -16,7 +16,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.photovideo.gallerykz.memories.databinding.ActivityIntro4Binding
 import com.photovideo.gallerykz.memories.helper.OnboardingPrefs
-import com.photovideo.gallerykz.memories.launcher.LauncherHomeActivity
 import com.photovideo.gallerykz.memories.viewmodel.Intro4ViewModel
 
 class Intro4Activity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivity() {
@@ -27,7 +26,7 @@ class Intro4Activity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // A step of the onboarding: Back does nothing (it would end the screen and the system would send the Home intent, which reopens the step).
+        // A step of the onboarding: Back does nothing (it would end the only screen of the task).
         com.photovideo.gallerykz.memories.helper.OnboardingFlow.blockBack(this)
         // A saved step beyond the configured screen count ends the intro at once.
         if (IntroFlow.skipIfBeyond(this, 4)) return
@@ -51,7 +50,7 @@ class Intro4Activity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
         b.btnGetStarted.setOnClickListener { viewModel.onGetStartedClicked() }
 
         viewModel.navigateNext.observe(this) { event ->
-            // Last onboarding page: the onboarding is complete, on to the launcher.
+            // Last onboarding page: the onboarding is complete, on to the Gallery home screen.
             event.getContentIfNotHandled()?.let {
                 IntroFlow.complete(this)
             }

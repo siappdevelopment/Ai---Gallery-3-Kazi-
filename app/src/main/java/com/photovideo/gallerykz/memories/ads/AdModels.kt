@@ -10,7 +10,6 @@ import org.json.JSONObject
  */
 enum class AdScreen(val obj: String, val prefix: String, val nativeOnly: Boolean = false, val backByDefault: Boolean = false) {
     SPLASH("SplashScreen", "Splash"),
-    DEFAULT_APP("DefaultAppScreen", "DefaultApp"),
     LANGUAGE("LanguageScreen", "Language"),
     // Each intro screen has its own block (IntroScreen1..4, keys Intro1_* .. Intro4_*); IntroScreen1 also holds Intro_Screen_Count and Intro_Interstitial_Ad_Show.
     INTRO1("IntroScreen1", "Intro1"),
@@ -37,9 +36,7 @@ enum class AdScreen(val obj: String, val prefix: String, val nativeOnly: Boolean
     PEOPLE("PeopleScreen", "People"),
     PLACES("PlacesScreen", "Places"),
     SETTINGS("SettingsScreen", "Settings"),
-    LAUNCHER_SETTINGS("LauncherSettingsScreen", "LauncherSettings"),
     ABOUT("AboutScreen", "About"),
-    WIDGETS("WidgetsScreen", "Widgets"),
     HIGHLIGHT("HighlightScreen", "Highlight"),
     STORAGE("StorageScreen", "Storage"),
 }
@@ -57,8 +54,6 @@ class ScreenAd(
 )
 
 enum class SeqType { G_INTER, G_APPOPEN, G_NATIVE, Q_INTER, Q_APPOPEN, Q_NATIVE, Q_BROWSER }
-
-class SeqStep(val type: SeqType, val count: Int)
 
 class InterGlobal(
     val clickShow: Boolean = false,
@@ -80,16 +75,6 @@ class InterGlobal(
     val backNativeId: String = "",
 )
 
-class SwipeCfg(
-    val show: Boolean = false,
-    val preload: Boolean = false,
-    /** Every Nth swipe; 0 = every swipe. */
-    val every: Int = 0,
-    val steps: List<SeqStep> = emptyList(),
-    val interId: String = "",
-    val nativeId: String = "",
-    val failedQuiz: Boolean = false,
-)
 
 class MainAd(
     val bottomNavShow: Boolean = false,
@@ -100,40 +85,6 @@ class MainAd(
     val bottomNavFullNative: Boolean = false,
     /** `bottom_nav_full_native_ads_id`: the full-native unit of the tab switch; empty = the interstitial is used. */
     val bottomNavNativeId: String = "",
-    val right: SwipeCfg = SwipeCfg(),
-    val left: SwipeCfg = SwipeCfg(),
-)
-
-class TapAdCfg(
-    val show: Boolean = false,
-    val every: Int = 0,
-    val steps: List<SeqStep> = emptyList(),
-    val interId: String = "",
-    val nativeId: String = "",
-)
-
-class LauncherAd(
-    val listShow: Boolean = false,
-    val listPerDay: Int = 0,
-    val listId: String = "",
-    val reportShow: Boolean = false,
-    val reportPerDay: Int = 0,
-    val reportId: String = "",
-    val tap: TapAdCfg = TapAdCfg(),
-    val back: TapAdCfg = TapAdCfg(),
-    val quizIconShow: Boolean = false,
-    val quizIconCount: Int = 0,
-    val gameFolderShow: Boolean = false,
-    val unlockShow: Boolean = false,
-    val unlockId: String = "",
-    val unlockPerDay: Int = 0,
-    val unlockPreload: Boolean = false,
-    val unlockSteps: List<SeqStep> = emptyList(),
-    val unlockInterId: String = "",
-    val unlockNativeId: String = "",
-    val unlockFailedQuiz: Boolean = false,
-    val unlockCountries: List<String> = emptyList(),
-    val unlockExclude: List<String> = emptyList(),
 )
 
 class QuizData(
@@ -168,18 +119,6 @@ class ProxyData(
     val countries: List<String> = emptyList(),
 )
 
-/**
- * `launcher_home_screen` of the Remote Config: the "make Gallery your home screen" reminder notification. [time] is the number of
- * reminders a day (the interval is 86400 / [time] seconds, 24 = every hour, default 24); empty [title] / [description] use the
- * built-in translated texts.
- */
-class ReminderCfg(
-    val show: Boolean = false,
-    val time: Int = 24,
-    val title: String = "",
-    val description: String = "",
-)
-
 class SplashAd(
     val durationSec: Int = 0,
     val afterShow: Boolean = false,
@@ -208,29 +147,17 @@ class AdConfig(
     val inter: InterGlobal = InterGlobal(),
     val screens: Map<AdScreen, ScreenAd> = emptyMap(),
     val splash: SplashAd = SplashAd(),
-    val afterDefaultShow: Boolean = false,
-    val afterDefaultAppOpen: Boolean = false,
-    /** `Default_App_Popup_Show` / `Default_App_Popup_Count` (per day, 0 = no limit): the "make this the Home app" popup on the right swipe. */
-    val defaultPopupShow: Boolean = false,
-    val defaultPopupPerDay: Int = 0,
-    /**
-     * `Force_Set_As_Default` (missing = false): true = "Set as Default" opens the Home app settings first and the onboarding goes on only
-     * once this app really is the Home app; and after the onboarding every fresh launch shows the Default screen again while it is not.
-     */
-    val forceSetAsDefault: Boolean = false,
     val languageInterShow: Boolean = false,
     val introInterShow: Boolean = false,
     /** `Intro_Screen_Count`: how many intro screens to show (0 / missing = all). */
     val introCount: Int = 0,
     val main: MainAd = MainAd(),
-    val launcher: LauncherAd = LauncherAd(),
     val quiz: QuizData = QuizData(),
     val proxy: ProxyData = ProxyData(),
-    val reminder: ReminderCfg = ReminderCfg(),
 ) {
     fun screen(screen: AdScreen): ScreenAd = screens[screen] ?: ScreenAd()
 
-    /** The unit of the Language, Intro and After-default interstitials: Other id, else the click interstitial id. */
+    /** The unit of the Language and Intro interstitials: Other id, else the click interstitial id. */
     val onboardingInterId: String get() = inter.clickId
 
     companion object {
@@ -242,9 +169,7 @@ class AdConfig(
             val quizBlock = screen.optJSONObject("QuizAdsDesign") ?: JSONObject()
             val proxyBlock = screen.optJSONObject("AppProxyStructure") ?: root.optJSONObject("AppProxyStructure") ?: JSONObject()
             val main = screen.optJSONObject("MainScreen") ?: JSONObject()
-            val launcherBlock = screen.optJSONObject("LauncherAppScreen") ?: JSONObject()
             val splash = screen.optJSONObject("SplashScreen") ?: JSONObject()
-            val defaultApp = screen.optJSONObject("DefaultAppScreen") ?: JSONObject()
             val language = screen.optJSONObject("LanguageScreen") ?: JSONObject()
             // The screen count and the final interstitial are controlled by IntroScreen1 only (an older config that has them in the single
             // IntroScreen block still works when IntroScreen1 does not have the key).
@@ -323,12 +248,6 @@ class AdConfig(
                     afterAppOpen = splash.str("After_Splash_Ad_Type").equals("appopen", true),
                     afterInterId = splash.str("After_Splash_Interstitial_Id").ifEmpty { inter.str("inter_ads_id") },
                 ),
-                afterDefaultShow = defaultApp.bool("After_Default_Ad_Show") || defaultApp.bool("After_default_Ad_Show"),
-                afterDefaultAppOpen = defaultApp.str("After_Default_Ad_Type").equals("appopen", true) ||
-                    defaultApp.str("After_default_Ad_Type").equals("appopen", true),
-                defaultPopupShow = root.bool("Default_App_Popup_Show"),
-                defaultPopupPerDay = root.int("Default_App_Popup_Count"),
-                forceSetAsDefault = root.bool("Force_Set_As_Default"),
                 languageInterShow = language.bool("Language_Interstitial_Ad_Show"),
                 introInterShow = intro.bool("Intro_Interstitial_Ad_Show"),
                 introCount = intro.int("Intro_Screen_Count"),
@@ -339,43 +258,6 @@ class AdConfig(
                     bottomNavEvery = main.int("bottom_nav_inter_click"),
                     bottomNavFullNative = main.str("bottom_nav_inter_ads_show_type").lowercase().replace(Regex("[\\s_-]"), "").let { it == "fullnative" || it == "native" },
                     bottomNavNativeId = main.str("bottom_nav_full_native_ads_id"),
-                    right = swipe(main, root, "Right_Swipe"),
-                    left = swipe(main, root, "Left_Swipe"),
-                ),
-                launcher = LauncherAd(
-                    listShow = launcherBlock.bool("LauncherApp_Native_List_Ad_Show"),
-                    listPerDay = launcherBlock.int("LauncherApp_Native_List_Ad_Show_Per_Day"),
-                    listId = launcherBlock.str("LauncherApp_Native_List_Ad_Id").ifEmpty { launcherBlock.str("LauncherApp_Native_List_Id") },
-                    reportShow = launcherBlock.bool("CleaningReport_Native_Ad_Show"),
-                    reportPerDay = launcherBlock.int("CleaningReport_Native_Ad_Show_Per_Day"),
-                    reportId = launcherBlock.str("CleaningReport_Native_Id"),
-                    tap = TapAdCfg(
-                        show = launcherBlock.bool("LauncherApp_Click_Ad_Show"),
-                        every = launcherBlock.int("LauncherApp_Count"),
-                        steps = parseSteps(launcherBlock.opt("LauncherApp_Ad_Type")),
-                        interId = launcherBlock.str("LauncherApp_Interstitial_Id").ifEmpty { inter.str("inter_ads_id") },
-                        nativeId = launcherBlock.str("LauncherApp_Native_Id"),
-                    ),
-                    back = TapAdCfg(
-                        show = launcherBlock.bool("LauncherApp_Back_Click_Ad_Show"),
-                        every = launcherBlock.int("LauncherApp_Back_Count"),
-                        steps = parseSteps(launcherBlock.opt("LauncherApp_Back_Ad_Type")),
-                        interId = launcherBlock.str("LauncherApp_Back_Interstitial_Id").ifEmpty { inter.str("inter_ads_id") },
-                        nativeId = launcherBlock.str("LauncherApp_Back_Native_Id"),
-                    ),
-                    quizIconShow = launcherBlock.bool("LauncherApp_Quiz_Icon_Show"),
-                    quizIconCount = launcherBlock.int("LauncherApp_Quiz_Icon_Count"),
-                    gameFolderShow = launcherBlock.bool("LauncherApp_Game_Folder_Show"),
-                    unlockShow = launcherBlock.bool("Unlock_App_Open_Show"),
-                    unlockId = launcherBlock.str("Unlock_App_Open_Id").ifEmpty { root.str("App_Open_Id") },
-                    unlockPerDay = launcherBlock.int("Unlock_App_Open_Per_Day"),
-                    unlockPreload = launcherBlock.str("Unlock_App_Open_Ads_type").equals("preload", true),
-                    unlockSteps = parseSteps(launcherBlock.opt("Unlock_App_Open_Ad_Sequence")),
-                    unlockInterId = launcherBlock.str("Unlock_App_Open_Interstitial_Id").ifEmpty { inter.str("inter_ads_id") },
-                    unlockNativeId = launcherBlock.str("Unlock_App_Open_Native_Id"),
-                    unlockFailedQuiz = launcherBlock.bool("Unlock_App_Open_Failed_Show_Quiz") || failedQuizRoot,
-                    unlockCountries = launcherBlock.list("Unlock_Ad_Show_Country"),
-                    unlockExclude = launcherBlock.list("Unlock_Ad_Show_Exclude_Location"),
                 ),
                 quiz = QuizData(
                     appIcons = quizBlock.list("Quiz_App_Icon"),
@@ -399,59 +281,7 @@ class AdConfig(
                     states = proxyBlock.list("App_Proxy_List_State"),
                     countries = proxyBlock.list("App_Proxy_List_Country"),
                 ),
-                reminder = (screen.optJSONObject("launcher_home_screen") ?: root.optJSONObject("launcher_home_screen")).let { r ->
-                    if (r == null) ReminderCfg() else ReminderCfg(
-                        show = r.bool("launcher_notification_push_show"),
-                        time = r.lenientInt("launcher_notification_push_time", 24),
-                        title = r.str("launcher_notification_push_title"),
-                        description = r.str("launcher_notification_push_description"),
-                    )
-                },
             )
-        }
-
-        private fun swipe(main: JSONObject, root: JSONObject, p: String) = SwipeCfg(
-            show = main.bool("${p}_Interstitial_Ad_Show"),
-            preload = main.str("${p}_Ads_type").equals("preload", true),
-            every = main.int("${p}_Interstitial"),
-            steps = parseSteps(main.opt("${p}_Ad_Sequence")),
-            interId = main.str("${p}_Interstitial_Id"),
-            nativeId = main.str("${p}_Native_Id"),
-            // Its own switch (Right_Swipe_Failed_Show_Quiz / Left_Swipe_Failed_Show_Quiz), never Google_Ad_Failed_Show_Quiz.
-            failedQuiz = main.bool("${p}_Failed_Show_Quiz") || root.bool("${p}_Failed_Show_Quiz"),
-        )
-
-        /** A sequence: `["Quiz_Browser", ["Google_Inter", 1], "inter,2"]`, or one type as a string. */
-        fun parseSteps(value: Any?): List<SeqStep> {
-            val out = ArrayList<SeqStep>()
-            fun add(type: String, count: Int) {
-                val t = seqType(type) ?: return
-                out.add(SeqStep(t, count.coerceAtLeast(1)))
-            }
-            fun addText(text: String) {
-                if (text.contains(',')) add(text.substringBefore(','), text.substringAfter(',').trim().toIntOrNull() ?: 1) else add(text, 1)
-            }
-            when (value) {
-                is JSONArray -> for (i in 0 until value.length()) {
-                    when (val e = value.opt(i)) {
-                        is JSONArray -> add(e.optString(0), e.optString(1, "1").trim().toIntOrNull() ?: 1)
-                        is String -> addText(e)
-                    }
-                }
-                is String -> addText(value)
-            }
-            return out
-        }
-
-        private fun seqType(raw: String): SeqType? = when (raw.lowercase().replace("_", "").replace(" ", "").replace("-", "")) {
-            "googleinter", "inter", "interstitial" -> SeqType.G_INTER
-            "googleappopen", "appopen" -> SeqType.G_APPOPEN
-            "googlenative", "native", "fullnative" -> SeqType.G_NATIVE
-            "quizinter" -> SeqType.Q_INTER
-            "quizappopen" -> SeqType.Q_APPOPEN
-            "quiznative" -> SeqType.Q_NATIVE
-            "quizbrowser" -> SeqType.Q_BROWSER
-            else -> null
         }
     }
 }
@@ -464,13 +294,6 @@ internal fun JSONObject.bool(key: String, def: Boolean = false): Boolean =
 
 internal fun JSONObject.int(key: String, def: Int = 0): Int =
     if (has(key) && !isNull(key)) optInt(key, def) else def
-
-/** A number written as a number, a numeric text ("24") or a decimal (24.9 gives 24); anything else is [def]. */
-internal fun JSONObject.lenientInt(key: String, def: Int): Int = when (val v = opt(key)) {
-    is Number -> v.toInt()
-    is String -> v.trim().toDoubleOrNull()?.toInt() ?: def
-    else -> def
-}
 
 /** A list of strings: a JSON array, or one text with the items separated by `|`. */
 internal fun JSONObject.list(key: String): List<String> {

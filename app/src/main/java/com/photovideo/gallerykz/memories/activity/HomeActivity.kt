@@ -2,20 +2,25 @@ package com.photovideo.gallerykz.memories.activity
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentContainerView
 import com.photovideo.gallerykz.memories.R
+import com.photovideo.gallerykz.memories.ads.AdAwareActivity
+import com.photovideo.gallerykz.memories.ads.AdHooks
+import com.photovideo.gallerykz.memories.ads.AdScreen
 import com.photovideo.gallerykz.memories.fragment.GalleryPageFragment
 
 /**
- * The stand-alone gallery screen. The gallery itself is [GalleryPageFragment], which is also the left page of the
- * launcher; this activity just holds it for the places that cannot go through the launcher.
+ * The Gallery home screen, opened after the splash and the onboarding. The gallery itself is [GalleryPageFragment]; this activity holds
+ * it. What is opened from here counts for the click interstitial and its Back for the Back interstitial of the Main screen block
+ * (`MainScreen` of the Remote Config); the page keeps its own bottom ad.
  */
-class HomeActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivity() {
+class HomeActivity : AdAwareActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        adScreen = AdScreen.MAIN
+        AdHooks.attachBackAd(this, AdScreen.MAIN)
 
         val container = FragmentContainerView(this).apply { id = R.id.galleryPageContainer }
         setContentView(container)

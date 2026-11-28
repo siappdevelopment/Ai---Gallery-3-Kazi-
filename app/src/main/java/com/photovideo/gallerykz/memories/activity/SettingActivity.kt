@@ -35,9 +35,6 @@ import com.photovideo.gallerykz.memories.helper.MediaPermissionHelper
 import com.photovideo.gallerykz.memories.helper.ThemePrefs
 import com.photovideo.gallerykz.memories.helper.VaultSession
 import com.photovideo.gallerykz.memories.language.Languages
-import com.photovideo.gallerykz.memories.launcher.LauncherHomeActivity
-import com.photovideo.gallerykz.memories.launcher.LauncherSettingsActivity
-import com.photovideo.gallerykz.memories.launcher.LauncherWidgetsActivity
 import com.photovideo.gallerykz.memories.repo.VaultRepository
 import com.photovideo.gallerykz.memories.viewmodel.MediaAccess
 import com.photovideo.gallerykz.memories.viewmodel.SettingState

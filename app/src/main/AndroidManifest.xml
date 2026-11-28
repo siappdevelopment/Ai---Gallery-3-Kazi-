@@ -21,62 +21,6 @@
     <!-- Lets the app read the GPS position saved inside the user's own photos (Places); it is not the phone's live location. -->
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
 
-    <!-- Launcher: uninstall from the drawer's long-press menu. -->
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-
-    <!-- Android 11+ hides other apps unless they are declared here: the drawer lists every app with a launcher icon,
-         the dock and the shortcuts find the phone, messages, browser, camera, Contacts and Calendar apps, and the
-         Google search bar finds the Google app. -->
-    <queries>
-        <package android:name="com.google.android.googlequicksearchbox" />
-        <package android:name="com.android.chrome" />
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.HOME" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.DIAL" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.APP_MESSAGING" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.APP_BROWSER" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.APP_CONTACTS" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.APP_CALENDAR" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="http" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.SENDTO" />
-            <data android:scheme="smsto" />
-        </intent>
-        <intent>
-            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
-        </intent>
-        <intent>
-            <action android:name="android.speech.action.WEB_SEARCH" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VOICE_COMMAND" />
-        </intent>
-    </queries>
-
     <application
         android:name=".GalleryApp"
         android:allowBackup="false"
@@ -91,7 +35,6 @@
         <activity
             android:name=".activity.HomeActivity"
             android:exported="false"
-            android:taskAffinity="com.photovideo.gallerykz.memories.gallery"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -200,23 +143,11 @@
             </intent-filter>
         </receiver>
 
-        <!-- Tutorial card over the system Default home app screen; never a Recents entry of its own. -->
-        <activity
-            android:name=".launcher.DefaultHomeGuideActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:noHistory="true"
-            android:theme="@style/Theme.ThirdGallery.DefaultHomeGuide" />
         <!-- AdMob app id: this is Google's TEST id; replace it with your own before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
-        <activity
-            android:name=".activity.DefaultAppActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
         <activity
             android:name=".activity.VideoPlayerActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
@@ -271,69 +202,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Launcher: the main screen after the onboarding. The HOME filter lets the phone offer it as the Home app. It shares
-             the app task (no own taskAffinity), otherwise it opens a second task and the app shows twice in Recents. -->
-        <activity
-            android:name=".launcher.LauncherHomeActivity"
-            android:clearTaskOnLaunch="true"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.ThirdGallery.Launcher"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".launcher.LauncherSettingsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".launcher.LauncherWidgetsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <receiver
-            android:name=".launcher.GalleryWidgetProvider"
-            android:exported="false"
-            android:label="@string/launcher_widget_gallery_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/launcher_widget_gallery_info" />
-        </receiver>
-        <receiver
-            android:name=".launcher.SearchWidgetProvider"
-            android:exported="false"
-            android:label="@string/launcher_widget_search_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/launcher_widget_search_info" />
-        </receiver>
-        <receiver
-            android:name=".launcher.CameraWidgetProvider"
-            android:exported="false"
-            android:label="@string/launcher_widget_camera_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/launcher_widget_camera_info" />
-        </receiver>
 
         <!-- Persists the per-app language on API < 33. -->
         <service

@@ -13,11 +13,10 @@ import com.photovideo.gallerykz.memories.ads.SlotSpec
 import com.photovideo.gallerykz.memories.R
 import com.photovideo.gallerykz.memories.ads.AdRemoteConfig
 import com.photovideo.gallerykz.memories.ads.OnboardingAds
-import com.photovideo.gallerykz.memories.launcher.LauncherHomeActivity
 
 /**
  * How many intro screens the onboarding shows: `Intro_Screen_Count` of the Remote Config (1 to 4). A missing, zero, negative or
- * too large value shows all four, as before. The last screen of the flow runs the intro interstitial and then opens the launcher.
+ * too large value shows all four, as before. The last screen of the flow runs the intro interstitial and then opens the Gallery home screen.
  */
 object IntroFlow {
 
@@ -149,7 +148,7 @@ object IntroFlow {
         return true
     }
 
-    /** The intro is done: the intro interstitial (when due), then the next screen of the configured flow (the launcher when it was the last). */
+    /** The intro is done: the intro interstitial (when due), then the next screen of the configured flow (the Gallery home screen when it was the last). */
     fun complete(activity: Activity) {
         OnboardingAds.afterIntro(activity) {
             if (!activity.isFinishing && !activity.isDestroyed) {

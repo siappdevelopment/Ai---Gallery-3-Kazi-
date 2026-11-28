@@ -9,7 +9,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import com.photovideo.gallerykz.memories.R
-import com.photovideo.gallerykz.memories.helper.CleaningReportStore
 import com.photovideo.gallerykz.memories.helper.MediaUris
 import com.photovideo.gallerykz.memories.repo.MediaRepository
 import com.photovideo.gallerykz.memories.repo.SuggestionsRepository
@@ -37,7 +36,7 @@ class BurstsViewModel(application: Application) : AndroidViewModel(application) 
 
     private enum class Action { KEEP, FAVORITE }
 
-    private class Pending(val action: Action, val key: Long, val uids: List<Long>, val bytes: Long, val value: Boolean = true)
+    private class Pending(val action: Action, val key: Long, val uids: List<Long>, val value: Boolean = true)
 
     private val repository = MediaRepository(application)
     private val suggestions = SuggestionsRepository(application)
@@ -142,9 +141,7 @@ class BurstsViewModel(application: Application) : AndroidViewModel(application) 
                 _events.postValue(Event(PickEvent.Message(R.string.bin_failed)))
                 return@execute
             }
-            // The size of what is about to leave, for the Cleaning report.
-            val bytes = if (action == Action.KEEP) CleaningReportStore.sizeOf(resolver, uris) else 0L
-            pending = Pending(action, key, uids, bytes, value)
+            pending = Pending(action, key, uids, value)
             _events.postValue(Event(PickEvent.Launch(intent)))
         }
     }
@@ -162,7 +159,6 @@ class BurstsViewModel(application: Application) : AndroidViewModel(application) 
         worker.execute {
             if (done.action == Action.KEEP) {
                 repository.removeLocalAll(done.uids)
-                CleaningReportStore.record(getApplication(), done.bytes, done.uids.size)
                 update(done.key) { it.copy(done = true) }
                 _events.postValue(Event(PickEvent.Message(R.string.burst_kept_toast)))
             } else {

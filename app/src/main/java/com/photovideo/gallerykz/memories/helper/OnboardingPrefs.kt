@@ -3,7 +3,7 @@ package com.photovideo.gallerykz.memories.helper
 import android.content.Context
 
 /**
- * Tracks how far the user got in the Splash -> (system Home app screen) -> Default app -> Language -> Privacy policy
+ * Tracks how far the user got in the Splash -> Language -> Privacy policy
  * -> Intro1..4 -> Main flow so a killed
  * app resumes on the same screen. Lives in the same file as [LanguagePrefs], so clearing app
  * data resets both.
@@ -22,6 +22,7 @@ object OnboardingPrefs {
     const val STEP_MEDIA = 6
     const val STEP_MEDIA_DENIED = 7
     const val STEP_NOTI = 8
+    /** The removed default-app step; an earlier build can still have stored it (it continues with the first screen of the flow). */
     const val STEP_DEFAULT = 9
 
     // Privacy policy (after Language, before the permissions); appended so stored values keep their meaning.
@@ -33,7 +34,6 @@ object OnboardingPrefs {
     internal const val FILE = "gallery_prefs"
     internal const val KEY_STEP = "onboarding_step"
     private const val KEY_LANGUAGE_SELECTED = "language_selected"
-    private const val KEY_DEFAULT_SYSTEM_SHOWN = "default_system_shown"
     private const val KEY_POLICY_ACCEPTED = "policy_accepted"
 
     /**
@@ -43,7 +43,7 @@ object OnboardingPrefs {
     fun getStep(context: Context): Int = try {
         val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         if (prefs.contains(KEY_STEP)) {
-            prefs.getInt(KEY_STEP, STEP_DEFAULT).takeIf { it in STEP_LANGUAGE..STEP_POLICY } ?: STEP_DEFAULT
+            prefs.getInt(KEY_STEP, STEP_LANGUAGE).takeIf { it in STEP_LANGUAGE..STEP_POLICY } ?: STEP_LANGUAGE
         } else if (prefs.getBoolean(KEY_LANGUAGE_SELECTED, false)) {
             STEP_DONE
         } else {
@@ -51,7 +51,7 @@ object OnboardingPrefs {
             OnboardingFlow.first().step
         }
     } catch (e: Exception) {
-        STEP_DEFAULT
+        STEP_LANGUAGE
     }
 
     /** True once the privacy policy screen was agreed to (it is never shown again). */
@@ -64,21 +64,6 @@ object OnboardingPrefs {
     fun setPolicyAccepted(context: Context) {
         try {
             context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_POLICY_ACCEPTED, true).commit()
-        } catch (e: Exception) {
-            // Best effort.
-        }
-    }
-
-    /** True once the system's Home app screen was shown at the start of the default-app step (never twice). */
-    fun isDefaultSystemShown(context: Context): Boolean = try {
-        context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY_DEFAULT_SYSTEM_SHOWN, false)
-    } catch (e: Exception) {
-        true
-    }
-
-    fun setDefaultSystemShown(context: Context) {
-        try {
-            context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_DEFAULT_SYSTEM_SHOWN, true).commit()
         } catch (e: Exception) {
             // Best effort.
         }
