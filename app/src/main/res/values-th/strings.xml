@@ -633,13 +633,6 @@
     <string name="video_fullscreen">เต็มหน้าจอ</string>
     <string name="video_exit_fullscreen">ออกจากเต็มหน้าจอ</string>
     <string name="video_album">อัลบั้ม</string>
-    <string name="event_charge_in_title">เสียบสายชาร์จแล้ว</string>
-    <string name="event_charge_in_sub">เชื่อมต่อที่ชาร์จแล้ว</string>
-    <string name="event_charge_in_body">โทรศัพท์กำลังชาร์จ เป็นช่วงเวลาที่ดีในการดูความทรงจำของคุณ</string>
-    <string name="event_charge_out_title">ถอดที่ชาร์จแล้ว</string>
-    <string name="event_charge_out_success">เหลือ %1$d%%</string>
-    <string name="event_charge_out_sub">ตัดการเชื่อมต่อที่ชาร์จแล้ว</string>
-    <string name="event_charge_out_body">ใช้พลังงานจากแบตเตอรี่ แกลเลอรีพร้อมเมื่อคุณพร้อม</string>
     <string name="event_install_title">ติดตั้งแอปใหม่แล้ว</string>
     <string name="event_install_success">ติดตั้งเสร็จแล้ว</string>
     <string name="event_install_sub">ติดตั้งแอปสำเร็จ</string>

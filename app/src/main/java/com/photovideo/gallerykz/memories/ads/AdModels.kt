@@ -73,7 +73,7 @@ class BackAdCfg(
     val useIpCountry: Boolean = false,
 )
 
-/** Charging and install / uninstall blocks. */
+/** The install / uninstall block. */
 class EventAdCfg(
     val bottomShow: Boolean = false,
     val preload: Boolean = false,
@@ -264,10 +264,7 @@ class AdConfig(
     val main: MainAd = MainAd(),
     val launcher: LauncherAd = LauncherAd(),
     val clEnd: ClEndAd = ClEndAd(),
-    val charging: EventAdCfg = EventAdCfg(),
     val install: EventAdCfg = EventAdCfg(),
-    val chargeInShow: Boolean = true,
-    val chargeOutShow: Boolean = true,
     val installShow: Boolean = true,
     val uninstallShow: Boolean = true,
     val quiz: QuizData = QuizData(),
@@ -447,10 +444,7 @@ class AdConfig(
                     notificationBackShow = clEnd.bool("Notification_Back_Ad_Show"),
                     notificationCloseButton = clEnd.bool("Notification_Close_Button_Show"),
                 ),
-                charging = event(screen.optJSONObject("charging_screen") ?: root.optJSONObject("charging_screen"), "charging_screen", inter),
                 install = event(screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"), "install_uninstall_screen", inter),
-                chargeInShow = (screen.optJSONObject("charging_screen") ?: root.optJSONObject("charging_screen"))?.bool("charge_in_screen_show") ?: true,
-                chargeOutShow = (screen.optJSONObject("charging_screen") ?: root.optJSONObject("charging_screen"))?.bool("charge_out_screen_show") ?: true,
                 installShow = (screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"))?.bool("install_screen_show") ?: true,
                 uninstallShow = (screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"))?.bool("uninstall_screen_show") ?: true,
                 quiz = QuizData(

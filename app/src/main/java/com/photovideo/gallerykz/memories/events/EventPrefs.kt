@@ -2,7 +2,7 @@ package com.photovideo.gallerykz.memories.events
 
 import android.content.Context
 
-/** Which event screens are switched on (all four by default). */
+/** Which event screens are switched on (both by default). */
 object EventPrefs {
 
     private const val FILE = "event_screens"
@@ -11,8 +11,6 @@ object EventPrefs {
     fun isEnabled(context: Context, kind: EventKind): Boolean {
         val c = com.photovideo.gallerykz.memories.ads.AdRemoteConfig.config
         val remote = when (kind) {
-            EventKind.CHARGE_IN -> c.chargeInShow
-            EventKind.CHARGE_OUT -> c.chargeOutShow
             EventKind.INSTALL -> c.installShow
             EventKind.UNINSTALL -> c.uninstallShow
         }

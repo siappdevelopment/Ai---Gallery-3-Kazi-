@@ -24,7 +24,7 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
-    <!-- Charging / install / uninstall screens: light, shown over the lock screen. -->
+    <!-- Install / uninstall screen: light, shown over the lock screen. -->
     <style name="Theme.ThirdGallery.EventPrompt" parent="Theme.ThirdGallery">
         <item name="android:windowLightStatusBar">true</item>
     </style>

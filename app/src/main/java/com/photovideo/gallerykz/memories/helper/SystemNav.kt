@@ -12,7 +12,7 @@ import java.util.WeakHashMap
 
 /**
  * The system navigation bar is hidden on every screen (a swipe from the bottom shows it for a moment). A screen may ask for it
- * with [setVisible] (Language, Call End, Charging and Install / Uninstall while their ad is a big native ad).
+ * with [setVisible] (Language, Call End and Install / Uninstall while their ad is a big native ad).
  */
 object SystemNav {
 

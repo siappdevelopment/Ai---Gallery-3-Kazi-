@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Charging / Install / Uninstall screen (event-screens skill, no ads): a coloured header with the hero icon and the result,
+<!-- Install / Uninstall screen (event-screens skill, no ads): a coloured header with the hero icon and the result,
      a white sheet with a shortcut to the gallery, then a hold bar that turns into the Done button -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

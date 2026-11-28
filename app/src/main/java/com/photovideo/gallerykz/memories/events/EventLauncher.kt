@@ -49,16 +49,15 @@ object EventLauncher {
         lastKind = kind
         lastOpenAt = now
 
-        val screen = if (kind == EventKind.CHARGE_IN || kind == EventKind.CHARGE_OUT) ChargingScreenActivity::class.java else InstallUninstallScreenActivity::class.java
-        val intent = Intent(app, screen)
+        val intent = Intent(app, InstallUninstallScreenActivity::class.java)
             .putExtra(EventPromptActivity.EXTRA_KIND, kind.key)
             .putExtra(EventPromptActivity.EXTRA_LAUNCHED_AT, now)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         // "Preload" screens have their bottom ad ready before the screen opens.
         val ads = com.photovideo.gallerykz.memories.ads.AdRemoteConfig.config
-        val cfg = if (screen == ChargingScreenActivity::class.java) ads.charging else ads.install
+        val cfg = ads.install
         if (cfg.preload && cfg.bottomShow && cfg.bottomNative) {
-            com.photovideo.gallerykz.memories.ads.SlotCache.prepareNative(app, "slot_event_" + (if (screen == ChargingScreenActivity::class.java) "charging" else "install"), cfg.nativeId)
+            com.photovideo.gallerykz.memories.ads.SlotCache.prepareNative(app, "slot_event_install", cfg.nativeId)
         }
         val show = { show(app, intent, kind) }
         if (Looper.myLooper() == Looper.getMainLooper()) show() else Handler(Looper.getMainLooper()).post(show)
@@ -166,8 +165,6 @@ object EventLauncher {
     }
 
     private fun subtitleOf(kind: EventKind): Int = when (kind) {
-        EventKind.CHARGE_IN -> R.string.event_charge_in_title
-        EventKind.CHARGE_OUT -> R.string.event_charge_out_title
         EventKind.INSTALL -> R.string.event_install_sub
         EventKind.UNINSTALL -> R.string.event_uninstall_sub
     }

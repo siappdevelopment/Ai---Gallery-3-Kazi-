@@ -8,8 +8,7 @@ import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 
 /**
- * Listens for the events for as long as the app process lives: the charger plugged in or out, an app installed or removed
- * (not an update, not this app). Registered once from the Application; implicit broadcasts cannot be received through the
+ * Listens for the events for as long as the app process lives: an app installed or removed (not an update, not this app). Registered once from the Application; implicit broadcasts cannot be received through the
  * manifest, and while the process is frozen or killed nothing is received until the app starts again.
  */
 object EventWatch {
@@ -21,8 +20,6 @@ object EventWatch {
             if (context == null || intent == null) return
             if (EventLauncher.isHeldBackDelivery()) return
             when (intent.action) {
-                Intent.ACTION_POWER_CONNECTED -> EventLauncher.open(context, EventKind.CHARGE_IN)
-                Intent.ACTION_POWER_DISCONNECTED -> EventLauncher.open(context, EventKind.CHARGE_OUT)
                 Intent.ACTION_PACKAGE_ADDED, Intent.ACTION_PACKAGE_REMOVED -> {
                     val installed = intent.action == Intent.ACTION_PACKAGE_ADDED
                     val packageName = intent.data?.schemeSpecificPart
@@ -37,17 +34,12 @@ object EventWatch {
         if (registered) return
         registered = true
         EventProcessState.install(app)
-        val power = IntentFilter().apply {
-            addAction(Intent.ACTION_POWER_CONNECTED)
-            addAction(Intent.ACTION_POWER_DISCONNECTED)
-        }
         val packages = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
             addAction(Intent.ACTION_PACKAGE_REMOVED)
             addDataScheme("package")
         }
         // Not exported: these are system broadcasts, which an app-private receiver still gets.
-        ContextCompat.registerReceiver(app, receiver, power, ContextCompat.RECEIVER_NOT_EXPORTED)
         ContextCompat.registerReceiver(app, receiver, packages, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 }

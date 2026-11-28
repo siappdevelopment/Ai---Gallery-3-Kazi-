@@ -16,7 +16,6 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -31,7 +30,7 @@ import com.photovideo.gallerykz.memories.launcher.LauncherHomeActivity
 import com.photovideo.gallerykz.memories.launcher.LauncherSettingsActivity
 
 /**
- * The base of the charging and the install / uninstall screens: a coloured header with what happened, a shortcut to the
+ * The base of the install / uninstall screen: a coloured header with what happened, a shortcut to the
  * gallery, and a hold bar that becomes the Done button. Back and Done only work once the hold ended. The screen is only for
  * the moment of the event: HOME, Recents, the screen turning off, or a launch that was held back for more than 6 seconds
  * all close it (without any ad, there is none).
@@ -133,7 +132,7 @@ abstract class EventPromptActivity : com.photovideo.gallerykz.memories.helper.Ba
                 show = cfg.bottomShow, native = cfg.bottomNative, bannerId = cfg.bannerId, nativeId = cfg.nativeId, large = true,
                 preload = cfg.preload, cacheKey = "slot_event_$adKey",
             )
-            // No Quiz ad on the charging / install screens: not at the bottom, not in the back ad, not as a fallback.
+            // No Quiz ad on the install / uninstall screen: not at the bottom, not in the back ad, not as a fallback.
             AdHooks.attachInto(this, b.adBottomSlot, this, spec, keepContentOnFail = false, navWithBigNative = true, noQuiz = true)
         } catch (e: Exception) {
             android.util.Log.w("KaziAds", "event ad failed to attach: $e")
@@ -278,13 +277,6 @@ abstract class EventPromptActivity : com.photovideo.gallerykz.memories.helper.Ba
         b.tvEventBadge.text = badge
         b.tvEventBadge.setTextColor(badgeText)
         b.tvEventBadge.background?.mutate()?.setTint(badgeBg)
-    }
-
-    /** The battery level in percent; 0 when it cannot be read. */
-    protected fun batteryPercent(): Int {
-        val manager = getSystemService(BATTERY_SERVICE) as? BatteryManager ?: return 0
-        val level = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        return if (level in 0..100) level else 0
     }
 
     override fun onDestroy() {
