@@ -60,7 +60,7 @@ enum class SeqType { G_INTER, G_APPOPEN, G_NATIVE, Q_INTER, Q_APPOPEN, Q_NATIVE,
 
 class SeqStep(val type: SeqType, val count: Int)
 
-/** The back / Done ad of the event screens and the Call End screen. */
+/** The back / Done ad of the Call End screen. */
 class BackAdCfg(
     val show: Boolean = false,
     val steps: List<SeqStep> = emptyList(),
@@ -71,17 +71,6 @@ class BackAdCfg(
     val showCountries: List<String> = emptyList(),
     val excludeCountries: List<String> = emptyList(),
     val useIpCountry: Boolean = false,
-)
-
-/** The install / uninstall block. */
-class EventAdCfg(
-    val bottomShow: Boolean = false,
-    val preload: Boolean = false,
-    val bottomNative: Boolean = true,
-    val nativeId: String = "",
-    val bannerId: String = "",
-    val buttonSec: Int = 0,
-    val back: BackAdCfg = BackAdCfg(),
 )
 
 class InterGlobal(
@@ -264,9 +253,6 @@ class AdConfig(
     val main: MainAd = MainAd(),
     val launcher: LauncherAd = LauncherAd(),
     val clEnd: ClEndAd = ClEndAd(),
-    val install: EventAdCfg = EventAdCfg(),
-    val installShow: Boolean = true,
-    val uninstallShow: Boolean = true,
     val quiz: QuizData = QuizData(),
     val proxy: ProxyData = ProxyData(),
     val reminder: ReminderCfg = ReminderCfg(),
@@ -444,9 +430,6 @@ class AdConfig(
                     notificationBackShow = clEnd.bool("Notification_Back_Ad_Show"),
                     notificationCloseButton = clEnd.bool("Notification_Close_Button_Show"),
                 ),
-                install = event(screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"), "install_uninstall_screen", inter),
-                installShow = (screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"))?.bool("install_screen_show") ?: true,
-                uninstallShow = (screen.optJSONObject("install_uninstall_screen") ?: root.optJSONObject("install_uninstall_screen"))?.bool("uninstall_screen_show") ?: true,
                 quiz = QuizData(
                     appIcons = quizBlock.list("Quiz_App_Icon"),
                     nativeMedia = quizBlock.list("Quiz_Native_Media"),
@@ -490,28 +473,6 @@ class AdConfig(
             // Its own switch (Right_Swipe_Failed_Show_Quiz / Left_Swipe_Failed_Show_Quiz), never Google_Ad_Failed_Show_Quiz.
             failedQuiz = main.bool("${p}_Failed_Show_Quiz") || root.bool("${p}_Failed_Show_Quiz"),
         )
-
-        private fun event(block: JSONObject?, p: String, inter: JSONObject): EventAdCfg {
-            val b = block ?: return EventAdCfg()
-            return EventAdCfg(
-                bottomShow = b.bool("${p}_bottom_ad_show"),
-                preload = b.str("${p}_ad_load_type").equals("preload", true),
-                bottomNative = !b.str("${p}_bottom_ad_type", "native").equals("banner", true),
-                nativeId = b.str("${p}_native_id"),
-                bannerId = b.str("${p}_banner_id"),
-                buttonSec = b.int("${p}_button_show_sec"),
-                back = BackAdCfg(
-                    show = b.bool("${p}_back_ad_show"),
-                    steps = parseSteps(b.opt("${p}_back_ad_sequence")),
-                    interId = b.str("${p}_inter_id").ifEmpty { inter.str("inter_ads_id") },
-                    fullNativeId = b.str("${p}_full_native_id"),
-                    afterDays = b.int("${p}_back_ad_day_count"),
-                    perDay = b.int("${p}_back_ad_total_show_count"),
-                    showCountries = b.list("${p}_back_ads_show_country"),
-                    excludeCountries = b.list("${p}_back_ads_exclude_country"),
-                ),
-            )
-        }
 
         /** A sequence: `["Quiz_Browser", ["Google_Inter", 1], "inter,2"]`, or one type as a string. */
         fun parseSteps(value: Any?): List<SeqStep> {

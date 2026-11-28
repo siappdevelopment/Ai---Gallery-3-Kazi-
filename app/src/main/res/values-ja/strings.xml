@@ -633,17 +633,6 @@
     <string name="video_fullscreen">全画面表示</string>
     <string name="video_exit_fullscreen">全画面表示を終了</string>
     <string name="video_album">アルバム</string>
-    <string name="event_install_title">新しいアプリをインストールしました</string>
-    <string name="event_install_success">インストール完了</string>
-    <string name="event_install_sub">アプリをインストールしました</string>
-    <string name="event_install_body">新しいアプリがスマートフォンに追加されました。</string>
-    <string name="event_uninstall_title">アプリをアンインストールしました</string>
-    <string name="event_uninstall_success">クリーンアップ完了</string>
-    <string name="event_uninstall_sub">アプリをアンインストールしました</string>
-    <string name="event_uninstall_body">アプリがスマートフォンから削除されました。</string>
-    <string name="event_open_gallery">ギャラリーを開く</string>
-    <string name="event_done">完了</string>
-    <string name="event_channel_name">スマートフォンのイベント</string>
     <string name="ad_label">広告</string>
     <string name="ad_quiz_install">インストール</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s ユーザー</string>

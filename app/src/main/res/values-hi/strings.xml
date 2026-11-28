@@ -640,17 +640,6 @@
     <string name="video_fullscreen">फ़ुल स्क्रीन</string>
     <string name="video_exit_fullscreen">फ़ुल स्क्रीन से बाहर निकलें</string>
     <string name="video_album">एल्बम</string>
-    <string name="event_install_title">नया ऐप इंस्टॉल हुआ</string>
-    <string name="event_install_success">इंस्टॉल पूरा हुआ</string>
-    <string name="event_install_sub">ऐप सफलतापूर्वक इंस्टॉल हुआ</string>
-    <string name="event_install_body">आपके फ़ोन में एक नया ऐप जोड़ा गया।</string>
-    <string name="event_uninstall_title">ऐप अनइंस्टॉल हुआ</string>
-    <string name="event_uninstall_success">सफ़ाई पूरी हुई</string>
-    <string name="event_uninstall_sub">ऐप सफलतापूर्वक अनइंस्टॉल हुआ</string>
-    <string name="event_uninstall_body">आपके फ़ोन से एक ऐप हटाया गया।</string>
-    <string name="event_open_gallery">अपनी गैलरी खोलें</string>
-    <string name="event_done">हो गया</string>
-    <string name="event_channel_name">फ़ोन की घटनाएँ</string>
     <string name="ad_label">विज्ञापन</string>
     <string name="ad_quiz_install">इंस्टॉल करें</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s उपयोगकर्ता</string>

@@ -640,17 +640,6 @@
     <string name="video_fullscreen">Volskerm</string>
     <string name="video_exit_fullscreen">Verlaat volskerm</string>
     <string name="video_album">Album</string>
-    <string name="event_install_title">Nuwe toepassing geïnstalleer</string>
-    <string name="event_install_success">Installasie voltooi</string>
-    <string name="event_install_sub">Toepassing suksesvol geïnstalleer</string>
-    <string name="event_install_body">’n Nuwe toepassing is by jou foon gevoeg.</string>
-    <string name="event_uninstall_title">Toepassing gedeïnstalleer</string>
-    <string name="event_uninstall_success">Opruiming voltooi</string>
-    <string name="event_uninstall_sub">Toepassing suksesvol gedeïnstalleer</string>
-    <string name="event_uninstall_body">’n Toepassing is van jou foon verwyder.</string>
-    <string name="event_open_gallery">Maak jou galery oop</string>
-    <string name="event_done">Klaar</string>
-    <string name="event_channel_name">Foongebeure</string>
     <string name="ad_label">Adv.</string>
     <string name="ad_quiz_install">Installeer</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s gebruikers</string>

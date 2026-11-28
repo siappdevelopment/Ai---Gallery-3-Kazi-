@@ -12,7 +12,6 @@ import android.app.Application
 import com.photovideo.gallerykz.memories.helper.AdInsetsGuard
 import com.photovideo.gallerykz.memories.helper.SystemNav
 import android.content.res.Configuration
-import com.photovideo.gallerykz.memories.events.EventWatch
 import com.photovideo.gallerykz.memories.helper.LocaleHelper
 import com.photovideo.gallerykz.memories.helper.ThemePrefs
 import com.photovideo.gallerykz.memories.launcher.LauncherHomeTasks
@@ -25,8 +24,7 @@ class GalleryApp : Application() {
         ThemePrefs.applySaved(this)
         LocaleHelper.init(this)
         LauncherHomeTasks.install(this)
-         EventWatch.register(this)
-         // Counts the started screens for the "Make Gallery your home screen" reminder (it never posts while the app is open).
+        // Counts the started screens for the "Make Gallery your home screen" reminder (it never posts while the app is open).
         com.photovideo.gallerykz.memories.notification.DefaultLauncherReminder.install(this)
         AdRemoteConfig.restore(this)
         // Paid / normal user: reads the Play install referrer once and watches the network for a new fetch.

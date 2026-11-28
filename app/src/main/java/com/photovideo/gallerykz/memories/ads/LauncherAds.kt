@@ -15,7 +15,6 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.photovideo.gallerykz.memories.events.EventPromptActivity
 import com.photovideo.gallerykz.memories.launcher.LauncherNav
 
 /** The ads of the onboarding screens: after the splash, after the default-app step, after Language and after the last intro page. */
@@ -140,7 +139,7 @@ object AppOpenAds {
     private var lastLoadFailed = false
 
     private fun skip(activity: Activity): Boolean =
-        activity is EventPromptActivity || activity.javaClass.simpleName in SKIPPED
+        activity.javaClass.simpleName in SKIPPED
 
     fun install(app: Application) {
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {

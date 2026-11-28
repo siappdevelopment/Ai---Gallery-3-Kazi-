@@ -228,17 +228,6 @@
             android:exported="false"
             android:noHistory="true"
             android:theme="@style/Theme.ThirdGallery.OverlayGuide" />
-        <!-- Install / uninstall screen: over the lock screen, never a Recents entry, never part of the app task. -->
-        <activity
-            android:name=".events.InstallUninstallScreenActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:showWhenLocked="true"
-            android:taskAffinity=""
-            android:theme="@style/Theme.ThirdGallery.EventPrompt"
-            android:turnScreenOn="true" />
         <!-- AdMob app id: this is Google's TEST id; replace it with your own before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

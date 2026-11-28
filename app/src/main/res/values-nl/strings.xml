@@ -640,17 +640,6 @@
     <string name="video_fullscreen">Volledig scherm</string>
     <string name="video_exit_fullscreen">Volledig scherm sluiten</string>
     <string name="video_album">Album</string>
-    <string name="event_install_title">Nieuwe app geïnstalleerd</string>
-    <string name="event_install_success">Installatie voltooid</string>
-    <string name="event_install_sub">App is geïnstalleerd</string>
-    <string name="event_install_body">Er is een nieuwe app aan je telefoon toegevoegd.</string>
-    <string name="event_uninstall_title">App verwijderd</string>
-    <string name="event_uninstall_success">Opruimen voltooid</string>
-    <string name="event_uninstall_sub">App is verwijderd</string>
-    <string name="event_uninstall_body">Er is een app van je telefoon verwijderd.</string>
-    <string name="event_open_gallery">Open je galerij</string>
-    <string name="event_done">Klaar</string>
-    <string name="event_channel_name">Telefoongebeurtenissen</string>
     <string name="ad_label">Advertentie</string>
     <string name="ad_quiz_install">Installeren</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s gebruikers</string>

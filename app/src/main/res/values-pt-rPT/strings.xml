@@ -647,17 +647,6 @@
     <string name="video_fullscreen">Ecrã inteiro</string>
     <string name="video_exit_fullscreen">Sair do ecrã inteiro</string>
     <string name="video_album">Álbum</string>
-    <string name="event_install_title">Nova aplicação instalada</string>
-    <string name="event_install_success">Instalação concluída</string>
-    <string name="event_install_sub">Aplicação instalada com sucesso</string>
-    <string name="event_install_body">Foi adicionada uma nova aplicação ao seu telemóvel.</string>
-    <string name="event_uninstall_title">Aplicação desinstalada</string>
-    <string name="event_uninstall_success">Limpeza concluída</string>
-    <string name="event_uninstall_sub">Aplicação desinstalada com sucesso</string>
-    <string name="event_uninstall_body">Foi removida uma aplicação do seu telemóvel.</string>
-    <string name="event_open_gallery">Abrir a sua galeria</string>
-    <string name="event_done">Concluir</string>
-    <string name="event_channel_name">Eventos do telemóvel</string>
     <string name="ad_label">Anúncio</string>
     <string name="ad_quiz_install">Instalar</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s utilizadores</string>

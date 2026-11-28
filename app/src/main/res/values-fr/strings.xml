@@ -647,17 +647,6 @@
     <string name="video_fullscreen">Plein écran</string>
     <string name="video_exit_fullscreen">Quitter le plein écran</string>
     <string name="video_album">Album</string>
-    <string name="event_install_title">Nouvelle appli installée</string>
-    <string name="event_install_success">Installation terminée</string>
-    <string name="event_install_sub">Appli installée avec succès</string>
-    <string name="event_install_body">Une nouvelle appli a été ajoutée à votre téléphone.</string>
-    <string name="event_uninstall_title">Appli désinstallée</string>
-    <string name="event_uninstall_success">Nettoyage terminé</string>
-    <string name="event_uninstall_sub">Appli désinstallée avec succès</string>
-    <string name="event_uninstall_body">Une appli a été supprimée de votre téléphone.</string>
-    <string name="event_open_gallery">Ouvrir votre galerie</string>
-    <string name="event_done">Terminé</string>
-    <string name="event_channel_name">Événements du téléphone</string>
     <string name="ad_label">Annonce</string>
     <string name="ad_quiz_install">Installer</string>
     <string name="ad_quiz_rating" formatted="false">★ %1$.1f · %2$s utilisateurs</string>
