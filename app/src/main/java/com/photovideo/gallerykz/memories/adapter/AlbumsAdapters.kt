@@ -132,22 +132,20 @@ class AlbumCardAdapter(
 
     inner class ViewHolder(private val binding: ItemAlbumCardBinding) : RecyclerView.ViewHolder(binding.root) {
 
+        /**
+         * The card this row shows right now. The clicks use it, not the adapter position: with the middle ad the position seen here is the one of
+         * the wrapping ad adapter (which counts the ad row), so after the ad it points one item too far in this list.
+         */
+        private var current: AlbumCard? = null
+
         init {
-            binding.root.setOnClickListener {
-                val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onOpen(getItem(position))
-            }
-            binding.btnRename.setOnClickListener {
-                val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onRename(getItem(position))
-            }
-            binding.btnDelete.setOnClickListener {
-                val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onDelete(getItem(position))
-            }
+            binding.root.setOnClickListener { current?.let(onOpen) }
+            binding.btnRename.setOnClickListener { current?.let(onRename) }
+            binding.btnDelete.setOnClickListener { current?.let(onDelete) }
         }
 
         fun bind(card: AlbumCard) {
+            current = card
             val density = binding.root.resources.displayMetrics.density
             val big = (180 * density).toInt()
             val small = (80 * density).toInt()
@@ -162,6 +160,7 @@ class AlbumCardAdapter(
         }
 
         fun clear() {
+            current = null
             clearImage(binding.ivCover)
             clearImage(binding.ivThumb1)
             clearImage(binding.ivThumb2)
