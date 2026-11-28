@@ -560,11 +560,6 @@
     <string name="launcher_voice_search">音声検索</string>
     <string name="launcher_folder_tools">ツール</string>
     <string name="launcher_dock_contacts">連絡先</string>
-    <string name="launcher_recent_title">最近使ったアプリ</string>
-    <string name="launcher_recent_empty">最近使ったアプリはありません</string>
-    <string name="launcher_recent_clear">すべてクリア</string>
-    <string name="launcher_recent_close">閉じる</string>
-    <string name="launcher_recent_cleared">最近使ったアプリをクリアしました</string>
     <string name="launcher_title">ランチャー</string>
     <string name="launcher_make_us_default">デフォルトに設定しましょう</string>
     <string name="launcher_default_description">ギャラリーを既定のアプリに設定すると、すべての写真を安全に整理・表示・編集・保護できます。</string>

@@ -328,7 +328,7 @@ class SplashActivity : com.photovideo.gallerykz.memories.helper.BaseLocaleActivi
     private fun removeOldAppTasks() {
         if (LauncherNav.isHomeAppOrRoleHolder(this)) return
         // The launcher home of an old Home type task is not in the list below: it is ended through its own activity.
-        com.photovideo.gallerykz.memories.launcher.AppRecentsKey.finishOtherHomes(this)
+        com.photovideo.gallerykz.memories.launcher.LauncherHomeTasks.finishOtherHomes(this)
         try {
             val manager = getSystemService(android.app.ActivityManager::class.java) ?: return
             @Suppress("DEPRECATION")

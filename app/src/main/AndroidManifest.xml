@@ -26,7 +26,7 @@
     <!-- Lets the app read the GPS position saved inside the user's own photos (Places); it is not the phone's live location. -->
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
 
-    <!-- Launcher: uninstall from the drawer's long-press menu, and Clear all on the Recent page. -->
+    <!-- Launcher: uninstall from the drawer's long-press menu. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!-- Android 11+ hides other apps unless they are declared here: the drawer lists every app with a launcher icon,
@@ -345,13 +345,6 @@
             android:name=".launcher.LauncherWidgetsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".launcher.RecentActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:taskAffinity="" />
 
         <receiver
             android:name=".launcher.GalleryWidgetProvider"

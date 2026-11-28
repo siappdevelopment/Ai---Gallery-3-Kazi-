@@ -560,11 +560,6 @@
     <string name="launcher_voice_search">ค้นหาด้วยเสียง</string>
     <string name="launcher_folder_tools">เครื่องมือ</string>
     <string name="launcher_dock_contacts">ผู้ติดต่อ</string>
-    <string name="launcher_recent_title">แอปล่าสุด</string>
-    <string name="launcher_recent_empty">ไม่มีแอปล่าสุด</string>
-    <string name="launcher_recent_clear">ล้างทั้งหมด</string>
-    <string name="launcher_recent_close">ปิด</string>
-    <string name="launcher_recent_cleared">ล้างแอปล่าสุดแล้ว</string>
     <string name="launcher_title">ตัวเรียกใช้งาน</string>
     <string name="launcher_make_us_default">ตั้งเราเป็นค่าเริ่มต้น</string>
     <string name="launcher_default_description">ตั้งแกลเลอรีเป็นแอปเริ่มต้นเพื่อจัดระเบียบ ดู แก้ไข และปกป้องรูปภาพทั้งหมดของคุณอย่างปลอดภัย</string>

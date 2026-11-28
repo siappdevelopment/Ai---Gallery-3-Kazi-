@@ -15,7 +15,7 @@ import android.content.res.Configuration
 import com.photovideo.gallerykz.memories.events.EventWatch
 import com.photovideo.gallerykz.memories.helper.LocaleHelper
 import com.photovideo.gallerykz.memories.helper.ThemePrefs
-import com.photovideo.gallerykz.memories.launcher.AppRecentsKey
+import com.photovideo.gallerykz.memories.launcher.LauncherHomeTasks
 
 /** Applies the saved theme (Settings > Theme) and the saved language before the first screen is drawn. */
 class GalleryApp : Application() {
@@ -24,7 +24,7 @@ class GalleryApp : Application() {
         super.onCreate()
         ThemePrefs.applySaved(this)
         LocaleHelper.init(this)
-        AppRecentsKey.install(this)
+        LauncherHomeTasks.install(this)
          EventWatch.register(this)
          // Counts the started screens for the "Make Gallery your home screen" reminder (it never posts while the app is open).
         com.photovideo.gallerykz.memories.notification.DefaultLauncherReminder.install(this)

@@ -574,11 +574,6 @@
     <string name="launcher_voice_search">Recherche vocale</string>
     <string name="launcher_folder_tools">Outils</string>
     <string name="launcher_dock_contacts">Contacts</string>
-    <string name="launcher_recent_title">Applis récentes</string>
-    <string name="launcher_recent_empty">Aucune appli récente</string>
-    <string name="launcher_recent_clear">Tout effacer</string>
-    <string name="launcher_recent_close">Fermer</string>
-    <string name="launcher_recent_cleared">Applis récentes effacées</string>
     <string name="launcher_title">Lanceur</string>
     <string name="launcher_make_us_default">Faites de nous votre application par défaut</string>
     <string name="launcher_default_description">Définissez Galerie comme appli par défaut pour organiser, afficher, modifier et protéger toutes vos photos en toute sécurité.</string>

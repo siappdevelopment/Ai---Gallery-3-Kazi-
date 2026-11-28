@@ -567,11 +567,6 @@
     <string name="launcher_voice_search">Φωνητική αναζήτηση</string>
     <string name="launcher_folder_tools">Εργαλεία</string>
     <string name="launcher_dock_contacts">Επαφές</string>
-    <string name="launcher_recent_title">Πρόσφατες εφαρμογές</string>
-    <string name="launcher_recent_empty">Καμία πρόσφατη εφαρμογή</string>
-    <string name="launcher_recent_clear">Εκκαθάριση όλων</string>
-    <string name="launcher_recent_close">Κλείσιμο</string>
-    <string name="launcher_recent_cleared">Οι πρόσφατες εφαρμογές εκκαθαρίστηκαν</string>
     <string name="launcher_title">Launcher</string>
     <string name="launcher_make_us_default">Ορίστε μας ως προεπιλογή</string>
     <string name="launcher_default_description">Ορίστε τη Συλλογή ως προεπιλεγμένη εφαρμογή για να οργανώνετε, να βλέπετε, να επεξεργάζεστε και να προστατεύετε με ασφάλεια όλες τις φωτογραφίες σας.</string>

@@ -10,7 +10,7 @@ import com.photovideo.gallerykz.memories.activity.HomeActivity
 import com.photovideo.gallerykz.memories.activity.SplashActivity
 import com.photovideo.gallerykz.memories.helper.OnboardingPrefs
 
-/** Small helpers shared by the launcher screens, widgets and the Recent page. */
+/** Small helpers shared by the launcher screens and widgets. */
 object LauncherNav {
 
     /** Extra of the launcher's HOME intent: scroll to the gallery page. */

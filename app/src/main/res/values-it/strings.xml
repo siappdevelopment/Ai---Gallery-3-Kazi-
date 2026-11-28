@@ -574,11 +574,6 @@
     <string name="launcher_voice_search">Ricerca vocale</string>
     <string name="launcher_folder_tools">Strumenti</string>
     <string name="launcher_dock_contacts">Contatti</string>
-    <string name="launcher_recent_title">App recenti</string>
-    <string name="launcher_recent_empty">Nessuna app recente</string>
-    <string name="launcher_recent_clear">Cancella tutto</string>
-    <string name="launcher_recent_close">Chiudi</string>
-    <string name="launcher_recent_cleared">App recenti cancellate</string>
     <string name="launcher_title">Launcher</string>
     <string name="launcher_make_us_default">Rendici la tua app predefinita</string>
     <string name="launcher_default_description">Imposta Galleria come app predefinita per organizzare, visualizzare, modificare e proteggere in sicurezza tutte le tue foto.</string>

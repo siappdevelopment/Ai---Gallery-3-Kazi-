@@ -11,7 +11,7 @@ import android.provider.Telephony
 import android.telecom.TelecomManager
 import android.net.Uri
 
-/** An app the home screen can open: its icon, label, the intent to start it and its package (for the Recent page). */
+/** An app the home screen can open: its icon, label, the intent to start it and its package. */
 class ShortcutTarget(val icon: Drawable, val label: String, val intent: Intent, val packageName: String)
 
 /**

@@ -131,7 +131,7 @@ object SequenceAds {
 }
 
 /**
- * The back / Done ad of the event screens, the Recent page and the Call End screen: the next step of the screen's sequence,
+ * The back / Done ad of the event screens and the Call End screen: the next step of the screen's sequence,
  * allowed only when the config says so, the install-day gate passed, the "N per day" gap has elapsed and the country is allowed.
  */
 object BackAds {
@@ -142,8 +142,8 @@ object BackAds {
         val done = { if (once.compareAndSet(false, true)) next() }
         val config = AdRemoteConfig.config
         val steps = if (noQuiz) cfg.steps.filter { it.type == SeqType.G_INTER || it.type == SeqType.G_APPOPEN || it.type == SeqType.G_NATIVE } else cfg.steps
-        // The Recent page, the Charging, Install / Uninstall and Call End screens match their state / country lists with the IP lookup when `App_Proxy_Check_Ip` is on.
-        val ipLists = key == "recent" || key == "charging" || key == "install_uninstall" || key == "clend"
+        // The Charging, Install / Uninstall and Call End screens match their state / country lists with the IP lookup when `App_Proxy_Check_Ip` is on.
+        val ipLists = key == "charging" || key == "install_uninstall" || key == "clend"
         val basic = cfg.show && steps.isNotEmpty() && AdGate.isNetworkAvailable(activity) && AdGate.adsAllowed(activity) &&
             cfg.afterDays > 0 && AdGate.daysSinceInstall(activity) >= cfg.afterDays &&
             AdGate.intervalElapsed(activity, "${key}_back", cfg.perDay, zeroIsAlways = false)

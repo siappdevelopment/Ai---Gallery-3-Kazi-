@@ -212,11 +212,10 @@ object AppOpenAds {
     }
 
     /**
-     * Screens where an App Open ad must not cover what is going on. RecentActivity is the launcher's own Recents page (like the launcher
-     * Home): the Recents key brings it up from Home, and its relaunch safety net restarts it, so it is never a real "app opened" return.
+     * Screens where an App Open ad must not cover what is going on.
      */
     private val SKIPPED = setOf(
-        "LauncherHomeActivity", "RecentActivity", "SplashActivity", "LanguageActivity", "DefaultAppActivity", "Intro1Activity", "Intro2Activity",
+        "LauncherHomeActivity", "SplashActivity", "LanguageActivity", "DefaultAppActivity", "Intro1Activity", "Intro2Activity",
         "Intro3Activity", "Intro4Activity",
         "CallEndActivity", "PrivacyPolicyActivity", "AdHostActivity", "DefaultHomeGuideActivity", "OverlayPermissionGuideActivity", "VideoPlayerActivity",
     )

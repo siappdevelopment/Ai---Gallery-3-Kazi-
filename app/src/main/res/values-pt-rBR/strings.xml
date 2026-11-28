@@ -574,11 +574,6 @@
     <string name="launcher_voice_search">Pesquisa por voz</string>
     <string name="launcher_folder_tools">Ferramentas</string>
     <string name="launcher_dock_contacts">Contatos</string>
-    <string name="launcher_recent_title">Apps recentes</string>
-    <string name="launcher_recent_empty">Nenhum app recente</string>
-    <string name="launcher_recent_clear">Limpar tudo</string>
-    <string name="launcher_recent_close">Fechar</string>
-    <string name="launcher_recent_cleared">Apps recentes limpos</string>
     <string name="launcher_title">Launcher</string>
     <string name="launcher_make_us_default">Torne-nos seu padrão</string>
     <string name="launcher_default_description">Defina a Galeria como seu app padrão para organizar, ver, editar e proteger todas as suas fotos com segurança.</string>

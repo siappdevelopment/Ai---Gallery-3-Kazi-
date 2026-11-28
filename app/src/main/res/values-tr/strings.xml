@@ -567,11 +567,6 @@
     <string name="launcher_voice_search">Sesli arama</string>
     <string name="launcher_folder_tools">Araçlar</string>
     <string name="launcher_dock_contacts">Kişiler</string>
-    <string name="launcher_recent_title">Son uygulamalar</string>
-    <string name="launcher_recent_empty">Son uygulama yok</string>
-    <string name="launcher_recent_clear">Tümünü temizle</string>
-    <string name="launcher_recent_close">Kapat</string>
-    <string name="launcher_recent_cleared">Son uygulamalar temizlendi</string>
     <string name="launcher_title">Başlatıcı</string>
     <string name="launcher_make_us_default">Bizi Varsayılan Yapın</string>
     <string name="launcher_default_description">Tüm fotoğraflarınızı güvenle düzenlemek, görüntülemek, düzenlemek ve korumak için Galeri’yi varsayılan uygulamanız yapın.</string>

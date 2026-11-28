@@ -195,8 +195,6 @@
     <string name="album_delete_folder_title">Delete folder?</string>
     <string name="album_delete_folder_body">All %2$d items in “%1$s” will be moved to the Bin.</string>
     <string name="album_deleted">Album deleted</string>
-    <string name="miui_recent_title">Allow the Recent screen</string>
-    <string name="miui_recent_message">On Xiaomi, Redmi and POCO phones the Recent screen can only open when this app is allowed to “Open new windows while running in the background” (on older versions: “Display pop-up windows while running in the background”). Open the settings and switch it on.</string>
     <string name="miui_recent_open">Open settings</string>
     <string name="miui_recent_later">Not now</string>
     <string name="album_add_photos">Add photos</string>
@@ -618,11 +616,6 @@
     <string name="launcher_voice_search">Voice search</string>
     <string name="launcher_folder_tools">Tools</string>
     <string name="launcher_dock_contacts">Contacts</string>
-    <string name="launcher_recent_title">Recent apps</string>
-    <string name="launcher_recent_empty">No recent apps</string>
-    <string name="launcher_recent_clear">Clear all</string>
-    <string name="launcher_recent_close">Close</string>
-    <string name="launcher_recent_cleared">Recent apps cleared</string>
     <string name="launcher_folder_google" translatable="false">Google</string>
     <string name="launcher_title">Launcher</string>
     <string name="launcher_home_icon_label" translatable="false">Launcher</string>

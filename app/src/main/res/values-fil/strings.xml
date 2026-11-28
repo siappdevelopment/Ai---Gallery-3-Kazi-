@@ -567,11 +567,6 @@
     <string name="launcher_voice_search">Paghahanap gamit ang boses</string>
     <string name="launcher_folder_tools">Mga tool</string>
     <string name="launcher_dock_contacts">Mga contact</string>
-    <string name="launcher_recent_title">Mga kamakailang app</string>
-    <string name="launcher_recent_empty">Walang kamakailang app</string>
-    <string name="launcher_recent_clear">I-clear lahat</string>
-    <string name="launcher_recent_close">Isara</string>
-    <string name="launcher_recent_cleared">Na-clear ang mga kamakailang app</string>
     <string name="launcher_title">Launcher</string>
     <string name="launcher_make_us_default">Gawin kaming Default mo</string>
     <string name="launcher_default_description">Itakda ang Gallery bilang default na app para maayos, matingnan, ma-edit, at maprotektahan nang ligtas ang lahat ng iyong larawan.</string>

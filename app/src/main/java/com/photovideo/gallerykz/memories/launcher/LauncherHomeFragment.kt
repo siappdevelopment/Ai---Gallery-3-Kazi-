@@ -426,7 +426,6 @@ class LauncherHomeFragment : Fragment(), LauncherSettings.Listener, LauncherApps
 
     // ---- actions ----
 
-    /** Starts a shortcut and remembers it for the Recent page. */
     /** An app of the home page is tapped: the tap ad (every Nth tap) may come first. */
     private fun start(target: ShortcutTarget) {
         val activity = activity ?: return
@@ -434,10 +433,9 @@ class LauncherHomeFragment : Fragment(), LauncherSettings.Listener, LauncherApps
     }
 
     private fun launchTarget(target: ShortcutTarget) {
-        val context = context ?: return
+        if (context == null) return
         try {
             startActivity(Intent(target.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            RecentAppsStore.record(context, target.packageName)
         } catch (e: Exception) {
             toast(R.string.launcher_cannot_open)
         }

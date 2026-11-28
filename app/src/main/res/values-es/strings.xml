@@ -574,11 +574,6 @@
     <string name="launcher_voice_search">Búsqueda por voz</string>
     <string name="launcher_folder_tools">Herramientas</string>
     <string name="launcher_dock_contacts">Contactos</string>
-    <string name="launcher_recent_title">Apps recientes</string>
-    <string name="launcher_recent_empty">No hay apps recientes</string>
-    <string name="launcher_recent_clear">Borrar todo</string>
-    <string name="launcher_recent_close">Cerrar</string>
-    <string name="launcher_recent_cleared">Apps recientes borradas</string>
     <string name="launcher_title">Lanzador</string>
     <string name="launcher_make_us_default">Haz de nosotros tu predeterminada</string>
     <string name="launcher_default_description">Establece Galería como tu app predeterminada para organizar, ver, editar y proteger todas tus fotos de forma segura.</string>

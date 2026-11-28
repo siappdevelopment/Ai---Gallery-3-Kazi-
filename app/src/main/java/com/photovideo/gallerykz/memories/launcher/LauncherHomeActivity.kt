@@ -78,9 +78,6 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
 
     private val packageReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == Intent.ACTION_PACKAGE_REMOVED && !intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-                intent.data?.schemeSpecificPart?.let { RecentAppsStore.remove(context, it) }
-            }
             LauncherApps.reload(context)
         }
     }
@@ -211,9 +208,7 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
         popups.onResume()
         updateWindowBackground()
         binding?.appsDrawer?.refreshDefaultPromo()
-        // Xiaomi family phones only open the Recent page when this switch is on; the user is asked for it now and then.
         if (binding != null) {
-            MiuiBackgroundStart.askIfNeeded(this)
             // The home screen reminder needs Autostart on Xiaomi phones to survive a swipe away from Recents.
             MiuiBackgroundStart.askAutoStartIfNeeded(this)
         }
@@ -237,7 +232,7 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
      */
     private fun leaveHomeTypeTask(intent: Intent): Boolean {
         if (!inHomeTypeTask || isSystemHomeIntent(intent) || isFinishing || LauncherNav.isHomeAppOrRoleHolder(this)) return false
-        android.util.Log.d("AppRecentsKey", "the launcher home is in an old Home type task: moving to a normal task")
+        android.util.Log.d("LauncherHomeTasks", "the launcher home is in an old Home type task: moving to a normal task")
         val again = Intent(intent).setComponent(android.content.ComponentName(this, LauncherHomeActivity::class.java)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         finishAndRemoveTask()
         try {
@@ -262,7 +257,7 @@ class LauncherHomeActivity : AdAwareActivity(), LauncherHost, LauncherSettings.L
             return
         }
         if (intent.action == null) {
-            // Started by the app itself (the splash after an icon tap, the Recent page): a fresh start on the home page.
+            // Started by the app itself (the splash after an icon tap): a fresh start on the home page.
             dismissTransientUi()
             binding.appsDrawer.close(animated = false)
             showHomePage(smooth = false)
